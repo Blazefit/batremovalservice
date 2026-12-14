@@ -1,0 +1,122 @@
+---
+layout: base.njk
+title: Bat Removal Near Me
+description: Find bat removal services near you. Search local bat removal companies for exclusion, guano cleanup, and attic restoration.
+permalink: /index.html
+---
+
+<section class="hero">
+  <div class="container">
+    <h1>Bat Removal Near Me</h1>
+    <p class="hero-subtitle">{{ config.description }}</p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by name, city, state, or ZIP code..." aria-label="Search">
+      <button type="button" id="searchBtn" aria-label="Search">Search</button>
+    </div>
+
+    <div id="searchResults" class="search-results" style="display: none;"></div>
+  </div>
+</section>
+
+<section class="intro-section">
+  <div class="container">
+    <div class="intro-grid">
+      <div>
+        <h2>Find a bat removal company</h2>
+        <p>Search this directory for bat removal services and bat exclusion companies by city or ZIP. Listings focus on {{ config.niche }}, plus related work such as guano cleanup and attic restoration when a company offers those services.</p>
+      </div>
+      <div>
+        <h2>About bat removal cost</h2>
+        <p>Bat removal cost varies by home size, colony size, access, and whether work includes exclusion, cleanup, and repairs. Ask for a written scope and warranty. We do not publish prices here because quotes differ by job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if config.serviceTypes and config.serviceTypes.length %}
+<section class="services-section">
+  <div class="container">
+    <h2>Common service types</h2>
+    <p class="section-lead">Companies in this niche often offer some or all of the following. Each listing shows the services we know about for that business.</p>
+    <ul class="service-type-list">
+      {% for service in config.serviceTypes %}
+      <li>{{ service }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="featured-section">
+  <div class="container">
+    <h2>Featured {{ config.servicePlural }}</h2>
+    {% set featuredListings = listingsData.listings | selectattr('featured') | list %}
+    {% if featuredListings.length > 0 %}
+    <div class="listings-grid">
+      {% for listing in featuredListings %}
+        <article class="listing-card">
+          <div class="listing-header">
+            <h3><a href="{{ ('/listing/' + listing.id + '/') | url }}">{{ listing.name }}</a></h3>
+            <span class="featured-badge">Featured</span>
+          </div>
+          <p class="listing-location">{{ listing.city }}, {{ listing.state }} {{ listing.zip }}</p>
+          {% if listing.services %}
+          <p class="listing-services">{{ listing.services }}</p>
+          {% endif %}
+          {% if listing.phone %}
+          <p class="listing-phone"><strong>Phone:</strong> {{ listing.phone }}</p>
+          {% endif %}
+          <a href="{{ ('/listing/' + listing.id + '/') | url }}" class="btn btn-primary">View Details</a>
+        </article>
+      {% endfor %}
+    </div>
+    {% elif listingsData.listings.length == 0 %}
+    <p class="empty-state">Listings are being added. Use Get Featured to request inclusion, or check back soon for bat removal companies in your area.</p>
+    {% else %}
+    <p class="empty-state">No featured listings right now. Browse by state below or search for a bat removal service near you.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="know-section">
+  <div class="container">
+    <h2>What to know before hiring</h2>
+    <ul class="know-list">
+      <li>Ask whether the work is <strong>exclusion</strong> (sealing entry points so bats leave and cannot return), one-time removal, or both.</li>
+      <li>Maternity and migration timing vary by state and species. Ask the company how seasonality affects scheduling in your area.</li>
+      <li>Request details on warranty, follow-up inspections, and whether guano cleanup or attic restoration is included.</li>
+      <li>Confirm licensing and insurance for wildlife or pest work where your locality requires it.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="browse-section">
+  <div class="container">
+    <h2>Browse by State</h2>
+    {% if listingsData.listings.length == 0 %}
+    <p class="empty-state">No state pages yet. When listings are published, you will be able to browse bat removal services by state and city.</p>
+    {% else %}
+    <div class="state-grid">
+      {% for state, stateListings in listingsData.listingsByState %}
+      <a href="{{ ('/' + state.toLowerCase() + '/') | url }}" class="state-card">
+        <h3>{{ state }}</h3>
+        <p>{{ stateListings.length }} listing{% if stateListings.length != 1 %}s{% endif %}</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>List Your Bat Removal Business</h2>
+      <p>Get featured in our directory and reach homeowners searching for bat removal near them.</p>
+      <a href="{{ '/get-featured/' | url }}" class="btn btn-secondary">Get Featured Today</a>
+    </div>
+  </div>
+</section>
+
+<script src="{{ '/js/search.js' | url }}"></script>
