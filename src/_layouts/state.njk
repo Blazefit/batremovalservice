@@ -84,7 +84,7 @@ layout: base.njk
           <span class="featured-badge">Featured</span>
           {% endif %}
         </div>
-        <p class="listing-location">{{ listing.city }}, {{ listing.state }} {{ listing.zip }}</p>
+        <p class="listing-location">{% if listing.address %}{{ listing.address }}, {% endif %}{{ listing.city }}, {{ listing.state }}{% if listing.zip %} {{ listing.zip }}{% endif %}</p>
         {% if listing.services %}
         <p class="listing-services">{{ listing.services }}</p>
         {% endif %}
