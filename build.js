@@ -44,6 +44,12 @@ function yamlQuote(str) {
   return JSON.stringify(String(str ?? ''));
 }
 
+function capitalize(str) {
+  const value = String(str || '');
+  if (!value) return '';
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
 function servicesText(services) {
   if (Array.isArray(services)) {
     return services.map(s => String(s || '').trim()).filter(Boolean).join(', ');
@@ -52,7 +58,7 @@ function servicesText(services) {
 }
 
 function removeGeneratedPages() {
-  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md']);
+  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk']);
 
   fs.readdirSync(pagesDir, { withFileTypes: true }).forEach(entry => {
     if (keep.has(entry.name)) return;
@@ -116,7 +122,7 @@ Object.keys(listingsByState).forEach(state => {
 layout: state.njk
 state: ${yamlQuote(state)}
 cities: ${JSON.stringify(citiesInState)}
-title: ${yamlQuote(`${config.servicePlural} in ${state}`)}
+title: ${yamlQuote(`${capitalize(config.servicePlural)} in ${state}`)}
 description: ${yamlQuote(`Find trusted ${config.servicePlural} in ${state}. Browse our directory of ${stateListings.length} ${config.serviceName} companies.`)}
 permalink: /${stateSlug}/index.html
 ---`;
