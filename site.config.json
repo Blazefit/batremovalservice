@@ -1,0 +1,30 @@
+{
+  "siteName": "Bat Removal Service",
+  "serviceName": "bat removal service",
+  "servicePlural": "bat removal services",
+  "niche": "bat removal / bat exclusion",
+  "domain": "https://blazefit.github.io",
+  "basePath": "/batremovalservice",
+  "description": "Find local bat removal and bat exclusion companies near you. Browse verified listings for bat removal, exclusion, guano cleanup, and related wildlife services across the United States.",
+  "contactEmail": "listings@batremovalservice.com-PLACEHOLDER",
+  "formSubmitProvider": "formsubmit",
+  "formSubmitUrl": "https://formsubmit.co/",
+  "serviceTypes": [
+    "Bat removal",
+    "Bat exclusion",
+    "Guano cleanup",
+    "Attic restoration / insulation",
+    "Wildlife removal"
+  ],
+  "colors": {
+    "primary": "#1e3a5f",
+    "primaryDark": "#152a45",
+    "secondary": "#2d6a4f",
+    "text": "#1a1a1a",
+    "textLight": "#5c6570",
+    "background": "#ffffff",
+    "backgroundAlt": "#f4f6f8",
+    "border": "#d8dee6"
+  },
+  "isDemo": false
+}
