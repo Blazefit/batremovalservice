@@ -16,6 +16,18 @@ if (!Array.isArray(listings)) {
 }
 
 const srcDir = path.join(__dirname, 'src');
+
+// Fonts and photographs are stored as text so they can be committed through the API.
+const encodedDir = path.join(__dirname, 'encoded-assets');
+if (fs.existsSync(encodedDir)) {
+  const assetDir = path.join(srcDir, 'assets');
+  fs.mkdirSync(assetDir, { recursive: true });
+  for (const name of fs.readdirSync(encodedDir)) {
+    if (!name.endsWith('.b64')) continue;
+    fs.writeFileSync(path.join(assetDir, name.slice(0, -4)), Buffer.from(fs.readFileSync(path.join(encodedDir, name), 'utf8'), 'base64'));
+  }
+}
+
 const pagesDir = path.join(srcDir, 'pages');
 const siteDir = path.join(__dirname, '_site');
 
