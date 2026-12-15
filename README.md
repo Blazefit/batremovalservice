@@ -24,8 +24,9 @@ Edit `site.config.json`:
 | --- | --- |
 | `siteName` / `serviceName` / `servicePlural` | Brand and copy |
 | `niche` / `serviceTypes` | Niche label and common services shown on the home/about pages |
-| `domain` + `basePath` | Canonical URL, sitemap, robots, FormSubmit `_next` redirects |
-| `contactEmail` | FormSubmit recipient (placeholder until a real inbox is ready) |
+| `domain` + `basePath` | Canonical URL, sitemap, robots and form redirect URLs. Live site is `https://blazefit.github.io/batremovalservice/` |
+| `contactEmail` | Address shown for corrections (still the placeholder until a real inbox is ready) |
+| `forms` | Web3Forms endpoint, public access key, from-name and email subjects |
 | `colors` | CSS variables injected in the base layout |
 | `isDemo` | When `true`, shows the demo banner (keep `false` for this site) |
 
@@ -83,7 +84,7 @@ Example shape:
 
 ## Forms
 
-Claim listing and Get Featured forms use [FormSubmit](https://formsubmit.co/). Recipient is `contactEmail` in `site.config.json`. The `_next` thank-you redirect is built with `domain` + `basePath`.
+Claim listing, Get Featured and new-listing forms use [Web3Forms](https://web3forms.com/). Settings live in `site.config.json` → `forms`. Each form includes a `botcheck` honeypot and redirects to `https://blazefit.github.io/batremovalservice/thank-you/?type=featured|claim|listing`.
 
 ## Deploy
 
