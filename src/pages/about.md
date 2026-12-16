@@ -21,11 +21,11 @@ templateEngineOverride: njk
     <h2>What we cover</h2>
     <p>{{ config.siteName }} lists {{ config.servicePlural }} and related work when known, including:</p>
     <ul class="tags">{% for s in config.services %}<li>{{ s.name }}</li>{% endfor %}</ul>
-    <p>The directory has {{ stats.listings | plural('listing') }} in {{ stats.cities | plural('city', 'cities') }} across {{ stats.states | plural('state') }}. We don’t publish reviews or ratings.</p>
+    <p>The directory has {{ stats.listings | plural('listing') }} across {{ stats.coverage }}. We don’t publish reviews or ratings.</p>
     <h2 id="sources">Where our listings come from</h2>
     {{ sources(stats) | safe }}
     <h2 id="ranking">How listings are ordered</h2>
-    <p>On city pages, featured listings are pinned to the top and labeled Featured. Below them, businesses that list {{ config.primaryService }} appear first, then businesses that list only related services. Standard listings are alphabetical. On state pages with many listings, paid placements appear in a separate section labeled Featured. In site search, featured listings are ordered ahead of standard listings in the same group.</p>
+    <p>On city pages, a featured listing that includes {{ config.primaryService }} appears above standard listings in that group and is labeled Featured. A featured listing that does not include {{ config.primaryService }} stays with related services, above standard related listings. When more than one business is featured in the same group, those listings are alphabetical. Standard listings are alphabetical. On state pages with many listings, paid placements also appear in a separate section labeled Featured. In site search, featured listings are ordered ahead of standard listings in the same service group.</p>
     <p>Featured placement changes visibility only. It says nothing about credentials or the quality of the work.</p>
     <h2>For business owners</h2>
     <p>If you operate a {{ config.serviceName }}, you can <a href="{{ '/claim-listing/' | url }}">claim your listing</a> for free to correct contact details and services, or <a href="{{ '/get-featured/' | url }}">request featured placement</a> above standard listings.</p>

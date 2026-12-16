@@ -1,0 +1,8 @@
+Homepage and featured-preview photographs are crops of one Pexels photo,
+used under the Pexels License (https://www.pexels.com/license/).
+
+Photo: https://www.pexels.com/photo/beige-painted-house-1396122/
+Files: home-dusk.webp, home-dusk-sm.webp, home-roof.webp
+
+The Pexels License allows free use, including commercial use, without
+attribution. No model release or property release is claimed beyond that license.

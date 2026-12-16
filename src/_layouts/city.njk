@@ -4,7 +4,7 @@ bodyClass: city
 ---
 {% from "icons.njk" import icon %}
 {% from "listing-card.njk" import card with context %}
-{% from "panels.njk" import guide, pitch, promo with context %}
+{% from "panels.njk" import guide, pitch, promo, exposure with context %}
 {% set key = state + '|' + city %}
 {% set cityListings = listingsData.listingsByCity[key] or [] %}
 {% set meta = listingsData.cityMeta[key] %}
@@ -90,6 +90,7 @@ bodyClass: city
     </p>
   </div>
 </section>
+{{ exposure() | safe }}
 
 {% set featureUrl = '/get-featured/?city=' + (city | slug) + '&state=' + state.toLowerCase() %}
 <div class="wrap block two-col">
@@ -99,14 +100,18 @@ bodyClass: city
     <p class="empty panel">No listings in {{ city }}, {{ state }} yet. <a href="{{ stateUrl }}">Browse other {{ stateLabel }} cities</a>.</p>
     {% else %}
     {% set featuredHere = cityListings | selectattr('featured') | sort(false, false, 'name') %}
+    {% set featuredPrimary = featuredHere | selectattr('primary') %}
+    {% set featuredRelated = featuredHere | rejectattr('primary') %}
     {% set sorted = cityListings | rejectattr('featured') | sort(false, false, 'name') %}
     {% set matching = sorted | selectattr('primary') %}
     {% set related = sorted | rejectattr('primary') %}
+    {% set primaryTotal = featuredPrimary.length + matching.length %}
+    {% set relatedTotal = featuredRelated.length + related.length %}
     {% set primaryLabel = config.copy.primaryGroupHeading | fill({ city: city, st: state, state: stateLabel }) %}
     {% set relatedLabel = config.copy.relatedGroupHeading | fill({ city: city, st: state, state: stateLabel }) %}
     <div class="results-toolbar">
-      {% if matching.length %}
-      <h2 id="contractors">{{ primaryLabel }} (<span data-count>{{ matching.length }}</span>)</h2>
+      {% if primaryTotal %}
+      <h2 id="contractors">{{ primaryLabel }} (<span data-count>{{ primaryTotal }}</span>)</h2>
       {% else %}
       <h2 id="contractors">{{ config.copy.tradeLabel | capitalize }} (<span data-count>{{ n }}</span>)</h2>
       {% endif %}
@@ -117,28 +122,23 @@ bodyClass: city
       {% endif %}
     </div>
     <p class="muted small filter-status" role="status" hidden></p>
-    {% if featuredHere.length %}
-    <div class="group" data-group="featured">
-      <div class="cards">{% for listing in featuredHere %}{{ card(listing, 3) | safe }}{% endfor %}</div>
-    </div>
-    {% endif %}
-    {% if matching.length %}
+    {% if matching.length or featuredPrimary.length %}
     <div class="group" data-group="primary" data-label="{{ config.primaryService }}">
-      <div class="cards">{% for listing in matching %}{{ card(listing, 3) | safe }}{% endfor %}</div>
+      <div class="cards">{% for listing in featuredPrimary %}{{ card(listing, 3) | safe }}{% endfor %}{% for listing in matching %}{{ card(listing, 3) | safe }}{% endfor %}</div>
     </div>
     {% endif %}
-    {% if related.length %}
+    {% if related.length or featuredRelated.length %}
     <div class="group" data-group="related">
-      {% if matching.length %}
-      <div class="group-head"><h2>{{ relatedLabel }} (<span data-count>{{ related.length }}</span>)</h2>
+      {% if primaryTotal %}
+      <div class="group-head"><h2>{{ relatedLabel }} (<span data-count>{{ relatedTotal }}</span>)</h2>
       <p class="muted small">{{ config.copy.relatedGroupNote }}</p></div>
       {% else %}
       <p class="muted small group-note">{{ config.copy.noPrimaryGroupNote }}</p>
       {% endif %}
-      <div class="cards">{% for listing in related %}{{ card(listing, 3) | safe }}{% endfor %}</div>
+      <div class="cards">{% for listing in featuredRelated %}{{ card(listing, 3) | safe }}{% endfor %}{% for listing in related %}{{ card(listing, 3) | safe }}{% endfor %}</div>
     </div>
     {% endif %}
-    <p class="muted small sort-note">{% if featuredHere.length %}Featured listings are pinned to the top of this page and labeled Featured. {% endif %}{% if matching.length and related.length %}Businesses that list {{ config.primaryService }} are shown next. {% endif %}Standard listings are alphabetical. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
+    <p class="muted small sort-note">{% if featuredHere.length %}Featured listings appear above standard listings in the same service group and are labeled Featured. They are alphabetical when more than one is featured. A featured listing that does not include {{ config.primaryService }} stays with related services. {% endif %}Standard listings are alphabetical. <a href="{{ '/about/#ranking' | url }}">How listings are ordered</a>.</p>
     {% endif %}
     {% if meta and meta.nearby.length %}
     <h2 class="nearby">{{ 'Nearby cities' if meta.nearbyByDistance else 'Other cities in ' + stateLabel }}</h2>
@@ -147,8 +147,8 @@ bodyClass: city
   </section>
   <aside class="sidebar">
     {{ guide(state) | safe }}
-    {{ pitch('Marine contractor in ' + city + '?', 'See how your business could appear above standard listings in ' + city + '. Claiming your standard listing is free.', featureUrl) | safe }}
+    {{ pitch(config.copy.cityOwnerTitle | fill({ city: city, state: stateLabel, st: state }), config.copy.cityOwnerText | fill({ city: city, state: stateLabel, st: state }), featureUrl, 'Preview ' + city + ' placement') | safe }}
   </aside>
 </div>
 
-<nav class="dock" aria-label="Quick actions" data-watch=".intro, .results-toolbar">{% if n > 1 and meta.services.length > 1 %}<a href="#listings" class="btn dark">{{ icon('sliders') | safe }}Filter services</a>{% else %}<a href="#listings" class="btn dark">{{ icon('search') | safe }}See {{ noun if n == 1 else nouns }}</a>{% endif %}<a href="{{ stateUrl }}" class="btn outline">Change city</a></nav>
+<nav class="quick-nav" aria-label="Quick actions" data-watch=".intro, .results-toolbar">{% if n > 1 and meta.services.length > 1 %}<a href="#listings" class="btn dark">{{ icon('sliders') | safe }}Filter services</a>{% else %}<a href="#listings" class="btn dark">{{ icon('search') | safe }}See {{ noun if n == 1 else nouns }}</a>{% endif %}<a href="{{ stateUrl }}" class="btn outline">Change city</a></nav>

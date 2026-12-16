@@ -225,9 +225,36 @@ const sourceList = Object.entries(sourceCounts)
 const licenseDataMatch = config.stateLicenseData && config.stateLicenseData.match;
 const lastUpdated = listings.map(l => l.last_verified).filter(Boolean).sort().pop() || '';
 
+const regionCodes = Object.keys(listingsByState);
+const hasDC = regionCodes.includes('DC');
+const stateCount = regionCodes.filter(code => code !== 'DC').length;
+const coverage = hasDC
+  ? `${plural(Object.keys(listingsByCity).length, 'city', 'cities')} in ${stateCount} states and D.C.`
+  : `${plural(Object.keys(listingsByCity).length, 'city', 'cities')} and ${plural(stateCount, 'state')}`;
+
+function normalizeBusinessName(name) {
+  return String(name || '').toLowerCase().replace(/\b(llc|inc|corp|ltd)\b/g, '').replace(/[^a-z0-9]/g, '');
+}
+const duplicateGroups = new Map();
+listings.forEach(listing => {
+  const key = [normalizeBusinessName(listing.name), String(listing.city || '').toLowerCase(), String(listing.state || '').toLowerCase()].join('|');
+  if (!duplicateGroups.has(key)) duplicateGroups.set(key, []);
+  duplicateGroups.get(key).push(listing);
+});
+const potentialDuplicates = [...duplicateGroups.values()].filter(group => group.length > 1);
+if (potentialDuplicates.length) {
+  console.log('Potential duplicate listings (left unchanged):');
+  potentialDuplicates.forEach(group => {
+    console.log(' - ' + group.map(item => `${item.name} (${item.city}, ${item.state} ${item.zip || ''} ${item.phone || ''})`).join(' | '));
+  });
+}
+
 const stats = {
   listings: listings.length,
   states: Object.keys(listingsByState).length,
+  stateCount,
+  hasDC,
+  coverage,
   cities: Object.keys(listingsByCity).length,
   licensed: listings.filter(l => l.license).length,
   stateLicenseLinks: licenseDataMatch
@@ -260,7 +287,9 @@ const searchIndex = listings.map(l => ({
   services: l.serviceList.join(', '),
   primary: l.primary,
   description: l.description ? String(l.description).slice(0, 240) : '',
-  featured: !!l.featured
+  featured: !!l.featured,
+  lat: typeof l.lat === 'number' ? l.lat : null,
+  lng: typeof l.lng === 'number' ? l.lng : null
 }));
 
 fs.writeFileSync(
@@ -378,6 +407,37 @@ Allow: /
 Sitemap: ${config.domain}${config.basePath || ''}/sitemap.xml`;
 
   fs.writeFileSync(path.join(siteDir, 'robots.txt'), robots);
+
+  const prohibited = [
+    /\bseawalls?\b/i,
+    /\bmarine\b/i,
+    /\bdocks?\b/i,
+    /\bwaterfront\b/i,
+    /\bshores?\b/i,
+    /\briprap\b/i,
+    /\bbulkheads?\b/i,
+    /\bboat lifts?\b/i,
+    /\bcompanys\b/i
+  ];
+  const flagged = [];
+  const walk = dir => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(html|css|js|svg|xml|txt|json)$/.test(entry.name)) {
+        const text = fs.readFileSync(full, 'utf8');
+        for (const pattern of prohibited) {
+          if (pattern.test(text)) flagged.push(`${full} matched ${pattern}`);
+        }
+      }
+    }
+  };
+  walk(siteDir);
+  if (flagged.length) {
+    console.error('Industry-copy audit failed:\n' + flagged.join('\n'));
+    process.exit(1);
+  }
+  console.log('Industry-copy audit passed.');
 
   console.log('✓ Build complete!\n');
   console.log(`Generated ${urls.length} pages`);

@@ -41,6 +41,16 @@
       if (!wide.matches && location.hash !== '#compare') details.open = false;
       wide.addEventListener('change', () => { if (wide.matches) details.open = true; });
     }
+    const ask = one('#request');
+    if (ask && ask.tagName === 'DETAILS') {
+      const wide = window.matchMedia('(min-width: 46rem)');
+      const openAsk = () => {
+        if (wide.matches || location.hash === '#request') ask.open = true;
+      };
+      openAsk();
+      wide.addEventListener('change', () => { if (wide.matches) ask.open = true; });
+      window.addEventListener('hashchange', openAsk);
+    }
 
     // Local-only logo and photo previews. Files never leave the browser.
     const urls = {};
@@ -60,7 +70,7 @@
             const mono = img.parentElement.querySelector('[data-preview="initials"]');
             if (mono) mono.hidden = Boolean(urls[kind]);
           }
-          if (kind === 'photo') img.alt = urls[kind] ? 'Your project photo' : 'Illustrative waterfront image';
+          if (kind === 'photo') img.alt = urls[kind] ? 'Your service photo' : 'Residential roofline shown for demonstration';
         }
       });
     }
@@ -172,7 +182,7 @@
     function loadListing(listing, overwrite) {
       current = listing;
       exclude = listing.id;
-      lede.textContent = 'Preview your business above standard contractor listings in your local market.';
+      lede.textContent = 'Preview your business above standard listings in your local market.';
       idField.value = listing.id;
       nameField.value = listing.name;
       idField.disabled = nameField.disabled = false;

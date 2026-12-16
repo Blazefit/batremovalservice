@@ -12,13 +12,25 @@
   {% if lookup %}
   <a href="{{ lookup.url }}" class="textlink" target="_blank" rel="noopener">{{ icon('license') | safe }}{{ lookup.label }}</a>
   {% else %}
-  <p class="small muted">Check the number with your state or county contractor licensing office.</p>
+  <p class="small muted">{{ config.copy.hireNote or 'Ask about applicable permits, credentials and insurance for the work proposed.' }}</p>
   {% endif %}
 </div>
 {%- endmacro %}
 
+{% macro exposure() -%}
+<aside class="exposure-notice" aria-labelledby="exposure-heading">
+  <div class="wrap exposure-notice-inner">
+    <div>
+      <h2 id="exposure-heading">Possible contact with a bat?</h2>
+      <p>If someone was bitten or scratched, contact a doctor or seek medical care immediately. If contact may have occurred, including while someone was asleep, contact your local health department promptly. Hiring a company does not replace medical care.</p>
+    </div>
+    <a href="https://www.cdc.gov/rabies/prevention/bats.html" target="_blank" rel="noopener">View CDC guidance</a>
+  </div>
+</aside>
+{%- endmacro %}
+
 {% macro pitch(title, text, href = '/get-featured/', label = 'Preview featured placement') -%}
-<div class="pitch pattern"><p class="kicker">For contractors</p>
+<div class="pitch pattern"><p class="kicker">{{ config.copy.pitchKicker or 'For wildlife professionals' }}</p>
   <h2>{{ title }}</h2><p>{{ text }}</p>
   <a href="{{ href | url }}" class="btn highlight">{{ icon('briefcase') | safe }}{{ label }}</a>
   <a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing</a>
@@ -26,9 +38,9 @@
 {%- endmacro %}
 
 {% macro promo(city, href) -%}
-<aside class="promo" aria-label="For contractors">
-  <strong>Marine contractor in {{ city }}?</strong>
-  <a href="{{ href | url }}" class="textlink">Preview your featured listing{{ icon('arrow') | safe }}</a>
+<aside class="promo" aria-label="{{ config.copy.pitchKicker or 'For wildlife professionals' }}">
+  <strong>{{ (config.copy.cityOwnerTitle or 'Get featured in {city}.') | fill({ city: city }) }}</strong>
+  <a href="{{ href | url }}" class="textlink">Preview {{ city }} placement{{ icon('arrow') | safe }}</a>
 </aside>
 {%- endmacro %}
 

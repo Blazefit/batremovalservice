@@ -4,7 +4,7 @@ bodyClass: state
 ---
 {% from "icons.njk" import icon %}
 {% from "listing-card.njk" import card with context %}
-{% from "panels.njk" import guide, pitch, searchForm with context %}
+{% from "panels.njk" import guide, pitch, searchForm, exposure with context %}
 {% set stateListings = listingsData.listingsByState[state] or [] %}
 {% set meta = listingsData.stateMeta[state] %}
 {% set stateLabel = state | stateName %}
@@ -59,10 +59,10 @@ bodyClass: state
     {% if stateListings.length %}
     <p class="lede">{{ stateListings.length | plural(config.copy.contractorNoun, config.copy.contractorPlural) }} in {{ meta.cities.length | plural('city', 'cities') }}.
       {%- if config.primaryService and meta.primaryCount %} {{ meta.primaryCount | plural('listing') }} {{ 'includes' if meta.primaryCount == 1 else 'include' }} {{ config.primaryService }}.{% endif %}</p>
-    {{ searchForm('city-search', 'Filter cities or find a contractor by ZIP code', 'Enter a city or ZIP code') | safe }}
+    {{ searchForm('city-search', 'Filter cities or find a company by ZIP code', 'Enter a city or ZIP code') | safe }}
     {% if meta.services.length > 1 %}
     <div class="service-filters" role="group" aria-label="Filter cities by service" hidden>
-      <button type="button" aria-pressed="true" data-service="all">All services</button>
+      <button type="button" aria-pressed="true" data-service="all">All services <span class="count">{{ stateListings.length }}</span></button>
       {% for s in meta.services %}<button type="button" aria-pressed="false" data-service="{{ s.slug }}">{{ s.name }} <span class="count">{{ s.count }}</span></button>{% endfor %}
     </div>
     <label class="filter service-select" hidden>{{ icon('sliders') | safe }}<span class="sr-only">Filter cities by service</span>
@@ -74,6 +74,7 @@ bodyClass: state
     {% endif %}
   </div>
 </section>
+{{ exposure() | safe }}
 
 <div class="wrap block two-col">
   <section>
@@ -90,7 +91,7 @@ bodyClass: state
     {% set topCities = [] %}
     {% for c in (meta.cities | sort(true, false, 'count')).slice(0, 6) %}{% if c.count > 1 and topCities.push(c) %}{% endif %}{% endfor %}
     {% set ownerLink %}
-    <aside class="state-owner-link" aria-label="For contractors">
+    <aside class="state-owner-link" aria-label="{{ config.copy.pitchKicker or 'For wildlife professionals' }}">
       <strong>{{ config.copy.stateOwnerTitle | fill({ state: stateLabel }) }}</strong>
       <p>{{ config.copy.stateOwnerText }}</p>
       <p class="links"><a href="{{ '/claim-listing/' | url }}" class="textlink">Find my listing{{ icon('arrow') | safe }}</a><a href="{{ ('/get-featured/?state=' + state | lower) | url }}" class="textlink">Explore placement{{ icon('arrow') | safe }}</a></p>
@@ -124,18 +125,18 @@ bodyClass: state
     {% set sorted = stateListings | sort(false, false, 'name') %}
     <div class="cards">
       {% set standard = sorted | rejectattr('featured') %}
-      {% for listing in (sorted | selectattr('featured')).concat(standard | selectattr('primary'), standard | rejectattr('primary')) %}
+      {% for listing in (sorted | selectattr('featured') | selectattr('primary')).concat(standard | selectattr('primary'), sorted | selectattr('featured') | rejectattr('primary'), standard | rejectattr('primary')) %}
       {{ card(listing) | safe }}
       {% endfor %}
     </div>
-    <p class="muted small sort-note">Featured placements first, then businesses that list {{ config.primaryService }}, then related services. Alphabetical within each group.</p>
+    <p class="muted small sort-note">Businesses that list {{ config.primaryService }} come first. Featured listings are above standard listings in the same group, then alphabetical. A featured listing that does not include {{ config.primaryService }} stays with related services.</p>
     {% endif %}
     {% endif %}
   </section>
   <aside class="sidebar">
     {{ guide(state) | safe }}
-    {{ pitch('Marine contractor in ' + stateLabel + '?', 'See how your business could appear above standard listings in the cities you serve. Claiming your standard listing is free.', '/get-featured/?state=' + state.toLowerCase()) | safe }}
+    {{ pitch(config.copy.stateOwnerTitle | fill({ state: stateLabel, st: state }), config.copy.stateOwnerPitch or config.copy.stateOwnerText, '/get-featured/?state=' + state.toLowerCase(), 'Preview my placement') | safe }}
   </aside>
 </div>
 
-<nav class="dock" aria-label="Quick actions" data-watch=".search-box"><a href="#city-search" class="btn dark">{{ icon('search') | safe }}Find a city</a><a href="{{ '/get-featured/' | url }}" class="btn outline">Get featured</a></nav>
+<nav class="quick-nav" aria-label="Quick actions" data-watch=".search-box"><a href="#city-search" class="btn dark">{{ icon('search') | safe }}Find a city</a><a href="{{ '/get-featured/' | url }}" class="btn outline">Get featured</a></nav>
