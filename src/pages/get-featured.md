@@ -18,7 +18,7 @@ templateEngineOverride: njk
 {% set exampleServices = [] %}
 {% for s in config.services.slice(0, 2).concat(config.services.slice(-1)) %}{% if s.name not in exampleServices and exampleServices.push(s.name) %}{% endif %}{% endfor %}
 {% set example = { id: 'example', name: config.copy.previewName, initials: config.copy.previewInitials, city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'business', website: 'example', primary: true, mine: true } %}
-{% set featuredExample = { id: 'example', name: config.copy.previewName, initials: config.copy.previewInitials, city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'business', website: 'example', primary: true, mine: true, featured: true, description: config.copy.previewIntro, photo: '/assets/shore-sm.webp' | url, photo_alt: 'Illustrative waterfront image' } %}
+{% set featuredExample = { id: 'example', name: config.copy.previewName, initials: config.copy.previewInitials, city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'business', website: 'example', primary: true, mine: true, featured: true, description: config.copy.previewIntro, photo: '/assets/preview-home.webp' | url, photo_alt: 'Illustrative house exterior' } %}
 {% set otherExample = { id: 'other', name: 'Business name', city: exampleCity, state: exampleState, serviceList: exampleServices, phone: 'number', website: 'example', primary: true } %}
 {% set exampleNote = config.copy.previewNote %}
 <section class="sell-page pattern" data-primary-service="{{ config.primaryService }}" data-noun="{{ config.copy.contractorNoun }}" data-note="{{ exampleNote }}">

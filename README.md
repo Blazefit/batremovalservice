@@ -25,7 +25,7 @@ Edit `site.config.json`:
 | `siteName` / `serviceName` / `servicePlural` | Brand and copy |
 | `niche` / `serviceTypes` | Niche label and common services shown on the home/about pages |
 | `domain` + `basePath` | Canonical URL, sitemap, robots and form redirect URLs. Live site is `https://blazefit.github.io/batremovalservice/` |
-| `contactEmail` | Address shown for corrections (still the placeholder until a real inbox is ready) |
+| `contactEmail` | Address shown for corrections and the footer. Currently `directorylistingsdesk@outlook.com` until the bat domain is ready. The build refuses an empty address or one that contains `PLACEHOLDER`. |
 | `forms` | Web3Forms endpoint, public access key, from-name and email subjects |
 | `colors` | CSS variables injected in the base layout |
 | `isDemo` | When `true`, shows the demo banner (keep `false` for this site) |

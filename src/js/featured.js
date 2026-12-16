@@ -60,7 +60,7 @@
             const mono = img.parentElement.querySelector('[data-preview="initials"]');
             if (mono) mono.hidden = Boolean(urls[kind]);
           }
-          if (kind === 'photo') img.alt = urls[kind] ? 'Your project photo' : 'Illustrative waterfront image';
+          if (kind === 'photo') img.alt = urls[kind] ? 'Your project photo' : 'Illustrative house exterior';
         }
       });
     }

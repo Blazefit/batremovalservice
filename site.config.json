@@ -10,7 +10,7 @@
   "domain": "https://blazefit.github.io",
   "basePath": "/batremovalservice",
   "description": "Find local bat removal and bat exclusion companies. Browse listings for bat removal, exclusion, guano cleanup, attic restoration and wildlife removal.",
-  "contactEmail": "listings@batremovalservice.com-PLACEHOLDER",
+  "contactEmail": "directorylistingsdesk@outlook.com",
   "forms": {
     "provider": "web3forms",
     "endpoint": "https://api.web3forms.com/submit",
