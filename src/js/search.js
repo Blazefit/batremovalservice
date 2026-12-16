@@ -84,8 +84,6 @@
     section.hidden = false;
     const primary = (section.dataset.primary || '').toLowerCase();
     const title = one('#result-title');
-    title.textContent = 'Results for “' + query + '”';
-    document.title = title.textContent + ' | ' + one('.brand').textContent.trim();
     const pane = one('#matches');
     const status = one('#result-count');
     const links = one('#result-links');
@@ -147,6 +145,12 @@
       const same = matches.every(e => e.citySlug === matches[0].citySlug && e.state === matches[0].state);
       if (same) found = matches[0];
     } else if (stateMatch) found = { state: stateMatch.code, stateName: stateMatch.name, city: '' };
+    const titleCase = value => String(value || '').replace(/\b[a-z]/g, c => c.toUpperCase());
+    if (found && found.city) title.textContent = titleCase(primary || 'companies') + ' companies in ' + found.city + ', ' + found.state;
+    else if (service) title.textContent = service + ' companies';
+    else if (stateMatch) title.textContent = titleCase(primary || 'companies') + ' companies in ' + stateMatch.name;
+    else title.textContent = 'Results for “' + query + '”';
+    document.title = title.textContent + ' | ' + one('.brand').textContent.trim();
     const nameSearch = !service && !found && matches.some(e => normalize(e.name).includes(q));
     matches.sort((a, b) => {
       const nameRank = nameSearch ? (normalize(b.name).includes(q) - normalize(a.name).includes(q)) : 0;
@@ -193,30 +197,73 @@
       return;
     }
     links.hidden = !links.children.length;
-    status.textContent = plural(matches.length, 'listing') + where + (grouped ? '' : ' · ' + sorted);
+    if (found && found.city && primary) {
+      const primaryCount = matches.filter(e => e.primary).length;
+      const relatedCount = matches.length - primaryCount;
+      status.textContent = primaryCount
+        ? plural(primaryCount, 'listing') + (primaryCount === 1 ? ' includes ' : ' include ') + primary + '.' + (relatedCount ? ' Explore ' + plural(relatedCount, 'additional wildlife company', 'additional wildlife companies') + ' below.' : '')
+        : 'None of these listings include ' + primary + '.' + (relatedCount ? ' Explore ' + plural(relatedCount, 'wildlife company', 'wildlife companies') + ' below.' : '');
+    } else {
+      status.textContent = plural(matches.length, 'listing') + where + (grouped ? '' : ' · ' + sorted);
+    }
 
     if (grouped) {
       document.body.classList.add('located');
       const sidebar = one('.search-sidebar');
-      const noun = section.dataset.noun || 'contractor';
+      const nouns = section.dataset.nouns || 'companies';
       const placeName = found.city || found.stateName || found.state;
       one('[data-local-title]').textContent = 'Explore ' + placeName;
       one('[data-local-text]').textContent = found.city
-        ? 'Browse local ' + noun + 's and filter by the services you need.'
+        ? 'Compare local ' + nouns + ' by service.'
         : 'Browse every listed city in ' + placeName + ' and filter by service.';
       const local = one('[data-local-link]');
       local.href = basePath + '/' + found.state.toLowerCase() + '/' + (found.city ? found.citySlug + '/' : '');
       local.textContent = 'View ' + placeName + ' directory';
       sidebar.hidden = false;
+      const pitch = one('.pitch', sidebar);
+      if (pitch && found.city) {
+        const heading = one('h2', pitch);
+        const copy = one('h2 + p', pitch);
+        const button = one('.btn', pitch);
+        if (heading) heading.textContent = 'Get featured in ' + found.city + '.';
+        if (copy) copy.textContent = 'Highlight your bat removal business above standard listings for 12 months for $99.';
+        if (button) {
+          button.href = basePath + '/get-featured/?city=' + found.citySlug + '&state=' + found.state.toLowerCase();
+          const icon = one('.icon', button);
+          button.textContent = '';
+          if (icon) button.append(icon);
+          button.append(' Preview ' + found.city + ' placement');
+        }
+      }
       const altLinks = one('[data-alt-links]');
-      one('[data-alt-title]').textContent = found.city ? 'Looking outside ' + found.city + '?' : 'Looking in a different state?';
       const counts = new Map();
       for (const e of entries) {
         if (e.state !== found.state || (found.city && e.citySlug === found.citySlug)) continue;
         if (!counts.has(e.citySlug)) counts.set(e.citySlug, { e, n: 0 });
         counts.get(e.citySlug).n++;
       }
-      for (const { e, n } of [...counts.values()].sort((a, b) => b.n - a.n).slice(0, 6)) {
+      const distanceKm = (a, b) => {
+        if (typeof a.lat !== 'number' || typeof b.lat !== 'number') return null;
+        const rad = d => d * Math.PI / 180;
+        const dLat = rad(b.lat - a.lat);
+        const dLng = rad(b.lng - a.lng);
+        const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+        return 12742 * Math.asin(Math.sqrt(h));
+      };
+      const ranked = [...counts.values()];
+      const byDistance = found.city && typeof found.lat === 'number' && ranked.some(item => typeof item.e.lat === 'number');
+      ranked.sort((a, b) => {
+        if (!byDistance) return b.n - a.n || a.e.city.localeCompare(b.e.city);
+        const da = distanceKm(found, a.e);
+        const db = distanceKm(found, b.e);
+        if (da === null) return 1;
+        if (db === null) return -1;
+        return da - db;
+      });
+      one('[data-alt-title]').textContent = found.city
+        ? (byDistance ? 'Nearby cities' : 'Explore other ' + (found.stateName || found.state) + ' cities')
+        : 'Looking in a different state?';
+      for (const { e, n } of ranked.slice(0, 6)) {
         altLinks.append(link(basePath + '/' + e.state.toLowerCase() + '/' + e.citySlug + '/', e.city + ' (' + plural(n, 'listing') + ')'));
       }
       if (found.city) altLinks.append(link(basePath + '/' + found.state.toLowerCase() + '/', 'Browse all ' + (found.stateName || found.state) + ' cities'));
@@ -226,10 +273,16 @@
       if (other) other.hidden = true;
     }
 
+    const fullMatches = matches.slice();
+    let shownMatches = fullMatches;
     const buckets = {};
-    if (grouped) {
+    const slugService = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    function buildGroups() {
+      Object.keys(buckets).forEach(key => delete buckets[key]);
+      pane.replaceChildren();
+      if (!grouped) return;
       const headingFor = (text, n) => (n === 1 ? String(text).replace(/\bcontractors\b/g, 'contractor').replace(/\bcompanies\b/g, 'company').replace(/\blistings\b/g, 'listing') : text) + ' (' + n + ')';
-      const make = (key, title, note) => {
+      const make = (title, note) => {
         const group = document.createElement('div');
         group.className = 'group';
         group.hidden = true;
@@ -249,18 +302,18 @@
         pane.append(group);
         return { group, cards };
       };
-      const primaryCount = matches.filter(e => e.primary).length;
-      const relatedCount = matches.length - primaryCount;
-      if (primaryCount) buckets.primary = make('primary', headingFor(section.dataset.primaryHeading || 'Matching contractors', primaryCount), '');
+      const primaryCount = shownMatches.filter(e => e.primary).length;
+      const relatedCount = shownMatches.length - primaryCount;
+      if (primaryCount) buckets.primary = make(headingFor(section.dataset.primaryHeading || 'Matching companies', primaryCount), '');
       const relatedNote = relatedCount === 1
         ? String(section.dataset.relatedNote || '').replace('These businesses list', 'This business lists').replace('These listings name', 'This listing names')
         : (section.dataset.relatedNote || '');
-      if (relatedCount) buckets.related = make('related', headingFor(section.dataset.relatedHeading || 'Other contractors', relatedCount), relatedNote);
+      if (relatedCount) buckets.related = make(headingFor(section.dataset.relatedHeading || 'Other companies', relatedCount), relatedNote);
     }
 
     let displayed = 0;
     function renderBatch() {
-      const batch = matches.slice(displayed, displayed + 8);
+      const batch = shownMatches.slice(displayed, displayed + 8);
       const previous = displayed;
       for (const entry of batch) {
         const item = one('#hit').content.cloneNode(true);
@@ -270,6 +323,7 @@
         name.textContent = entry.name;
         one('[data-initials]', item).textContent = initials(entry.name);
         one('.card', item).dataset.listing = entry.id;
+        one('.card', item).dataset.services = serviceList(entry).map(s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')).join(' ');
         if (entry.featured) {
           one('[data-featured]', item).hidden = false;
           one('.card', item).classList.add('is-featured');
@@ -309,11 +363,38 @@
         } else pane.append(item);
       }
       displayed += batch.length;
-      more.hidden = displayed >= matches.length;
-      if (!more.hidden) more.textContent = 'Show more (' + (matches.length - displayed) + ' remaining)';
+      more.hidden = displayed >= shownMatches.length;
+      if (!more.hidden) more.textContent = 'Show more (' + (shownMatches.length - displayed) + ' remaining)';
       const shown = pane.querySelectorAll('.card');
       if (previous && shown[previous]) one('[data-name]', shown[previous]).focus();
     }
+    const serviceSelect = one('#result-service');
+    if (serviceSelect) {
+      const names = new Map();
+      for (const entry of fullMatches) {
+        for (const s of serviceList(entry)) names.set(s, (names.get(s) || 0) + 1);
+      }
+      if (names.size > 1) {
+        const label = serviceSelect.closest('label');
+        if (label) label.hidden = false;
+        for (const [name, count] of [...names.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+          const option = document.createElement('option');
+          option.value = slugService(name);
+          option.textContent = name + ' (' + count + ')';
+          serviceSelect.append(option);
+        }
+        serviceSelect.addEventListener('change', () => {
+          const value = serviceSelect.value;
+          shownMatches = value ? fullMatches.filter(entry => serviceList(entry).some(s => slugService(s) === value)) : fullMatches;
+          displayed = 0;
+          const place = found && found.city ? ' in ' + found.city + ', ' + found.state : where;
+          status.textContent = plural(shownMatches.length, 'listing') + place + (value ? ' for the selected service' : '');
+          buildGroups();
+          renderBatch();
+        });
+      }
+    }
+    buildGroups();
     more.addEventListener('click', renderBatch);
     renderBatch();
   });

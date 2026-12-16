@@ -47,17 +47,17 @@
     });
 
     // Hide the mobile action bar while the control it duplicates, or the footer, is on screen.
-    const dock = one('.dock');
-    if (dock && dock.dataset.watch && 'IntersectionObserver' in window) {
+    const quickNav = one('.quick-nav');
+    if (quickNav && quickNav.dataset.watch && 'IntersectionObserver' in window) {
       const visible = new Set();
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (entry.isIntersecting) visible.add(entry.target);
           else visible.delete(entry.target);
         }
-        dock.hidden = visible.size > 0;
+        quickNav.hidden = visible.size > 0;
       });
-      all(dock.dataset.watch + ', footer').forEach(el => observer.observe(el));
+      all(quickNav.dataset.watch + ', footer').forEach(el => observer.observe(el));
     }
 
     // State pages: live city filter plus service buttons that recount each city.

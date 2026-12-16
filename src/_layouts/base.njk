@@ -8,6 +8,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ title }} | {{ config.siteName }}</title>
   <meta name="description" content="{{ description or config.description }}">
+  <meta property="og:title" content="{{ title }} | {{ config.siteName }}">
+  <meta property="og:description" content="{{ description or config.description }}">
+  <meta property="og:image" content="{{ '/assets/home-dusk.webp' | absoluteUrl }}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ page.url | absoluteUrl }}">
   <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/dm-700.woff2' | url }}" as="font" type="font/woff2" crossorigin>

@@ -18,7 +18,7 @@ templateEngineOverride: njk
     <h2>An independent directory</h2>
     <p>{{ config.copy.disclosure | replace('{site}', config.siteName) }}</p>
     <h2>Listing information</h2>
-    <p>Listings are compiled from public sources and may be incomplete or out of date. Each profile shows its source and the date it was last checked. Confirm licensing, insurance, permits and pricing directly with any contractor before you hire them.</p>
+    <p>Listings are compiled from public sources and may be incomplete or out of date. Each profile shows its source and the date it was last checked. Confirm licensing, insurance, permits and pricing directly with any company before you hire them.</p>
     <h2>No endorsement</h2>
     <p>Inclusion in the directory, a claimed listing or a featured placement does not mean a business is licensed, endorsed, vetted or recommended by {{ config.siteName }}, and is not an endorsement by any organization named as a source.</p>
     <h2>Featured placements</h2>

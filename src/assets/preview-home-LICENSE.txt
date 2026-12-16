@@ -1,4 +1,4 @@
-Illustrative house exterior used on the featured-listing preview cards.
+Licensed house exterior kept with the site assets. The featured preview card uses home-roof.webp, a crop of the homepage photograph.
 
 Source: Unsplash image photo-1570129477492-45c003edd2be
 https://images.unsplash.com/photo-1570129477492-45c003edd2be
