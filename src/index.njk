@@ -6,7 +6,7 @@ permalink: /index.html
 bodyClass: home
 ---
 {% from "icons.njk" import icon %}
-{% from "panels.njk" import searchForm, sources, guide, exposure with context %}
+{% from "panels.njk" import searchForm, sources, guide, exposure, deadlineBanner with context %}
 {% set stats = listingsData.stats %}
 {% set topState = listingsData.topState %}
 <section class="hero">
@@ -29,6 +29,8 @@ bodyClass: home
 </section>
 
 {{ exposure() | safe }}
+
+<div class="wrap deadline-banner">{{ deadlineBanner() | safe }}</div>
 
 <section class="wrap block results" aria-labelledby="result-title" data-primary="{{ config.primaryService }}" data-primary-heading="{{ config.copy.primaryGroupHeading }}" data-related-heading="{{ config.copy.relatedGroupHeading }}" data-related-note="{{ config.copy.relatedGroupNote }}" data-noun="{{ config.copy.contractorNoun }}" data-nouns="{{ config.copy.contractorPlural }}" hidden>
   <div class="search-layout">

@@ -4,7 +4,7 @@ bodyClass: state
 ---
 {% from "icons.njk" import icon %}
 {% from "listing-card.njk" import card with context %}
-{% from "panels.njk" import guide, pitch, searchForm, exposure with context %}
+{% from "panels.njk" import guide, pitch, searchForm, exposure, deadlineBanner with context %}
 {% set stateListings = listingsData.listingsByState[state] or [] %}
 {% set meta = listingsData.stateMeta[state] %}
 {% set stateLabel = state | stateName %}
@@ -78,6 +78,7 @@ bodyClass: state
 
 <div class="wrap block two-col">
   <section>
+    {% if state == 'FL' %}{{ deadlineBanner() | safe }}{% endif %}
     {% if stateListings.length == 0 %}
     <p class="empty panel">No listings in {{ stateLabel }} yet. <a href="{{ '/get-featured/' | url }}">Ask to add a company</a> or <a href="{{ '/#states' | url }}">browse other states</a>.</p>
     {% else %}

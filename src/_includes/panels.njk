@@ -17,6 +17,15 @@
 </div>
 {%- endmacro %}
 
+{% macro deadlineBanner() -%}
+<div class="state-feature">
+  <div class="state-feature-text"><span class="symbol">{{ icon('calendar') | safe }}</span>
+    <div><strong>Florida exclusion deadline: April 15</strong><span>Maternity season is April 16 through August 14. Exclusion devices cannot be used then.</span></div>
+  </div>
+  <div class="state-feature-links"><a class="textlink" href="{{ '/bat-eviction-deadline/' | url }}">See what's legal when{{ icon('arrow') | safe }}</a></div>
+</div>
+{%- endmacro %}
+
 {% macro exposure() -%}
 <aside class="exposure-notice" aria-labelledby="exposure-heading">
   <div class="wrap exposure-notice-inner">

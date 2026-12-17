@@ -1,0 +1,143 @@
+---
+layout: base.njk
+title: "Florida's Bat Eviction Deadline: April 15"
+description: "April 15 is the last day to use bat exclusion devices in Florida before maternity season, April 16 through August 14. Exclusions resume August 15."
+permalink: /bat-eviction-deadline/index.html
+ogImage: /assets/bat-eviction-og.png
+ogImageAlt: "Florida's bat eviction deadline is April 15. Exclusion devices are allowed from August 15 through April 15."
+---
+{% from "icons.njk" import icon %}
+{% from "listing-card.njk" import card with context %}
+{% set facts = evictionFacts %}
+
+<section class="hero">
+  <picture class="hero-media">
+    <source media="(max-width: 640px)" srcset="{{ '/assets/home-dusk-sm.webp' | url }}">
+    <img src="{{ '/assets/home-dusk.webp' | url }}" width="1920" height="960" alt="" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker overline">Florida bat law</p>
+      <h1>Florida's bat eviction deadline: April 15</h1>
+      <p class="lede" data-deadline aria-live="polite">
+        <span data-countdown-days>April 15</span>
+        <span data-countdown-label>is the last day exclusion devices can be used before maternity season.</span>
+        <span data-countdown-note>From April 16 through August 14, exclusions are on hold until August 15.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2>What's legal when</h2>
+  <p class="lede">Florida protects roosting bats while pups cannot fly. These dates are the exclusion window in Florida's wildlife rule and in FWC guidance.</p>
+  <ul class="placements">
+    <li><strong>August 15 through April 15. Exclusions allowed.</strong><p>Exclusion devices, which let bats leave and block them from coming back, can be used in this window. April 15 is the last day before maternity season. The device has to stay up for at least four nights when the overnight low is forecast to stay above 50°F.</p></li>
+    <li><strong>April 16 through August 14. Maternity season.</strong><p>Exclusion devices cannot be used. FWC’s April 2026 notice says a permit is required to use them during this season, and that April 15 is the last day to exclude bats without one until August 15.</p></li>
+  </ul>
+
+  <h3 class="placements-title">Why this window exists</h3>
+  <p>FWC says pups are born hairless and cannot fly for the first few weeks, so closing the roost can trap them inside, including with adults that have not left. UF/IFAS Extension says pups are generally born in April or May and cannot fly until July or August. Each night the pups stay in the roost while the mothers leave to feed. If the exit is blocked, the mothers may not get back, and the pups can starve. UF/IFAS also notes that a female bat typically has one pup a year.</p>
+  <p class="description">FWC says it is illegal to kill bats in Florida. Capture and relocation are prohibited. UF/IFAS Extension says all 13 Florida bat species are protected year-round, and that it is illegal to kill, harm, or harass a bat at any time of year.</p>
+
+  <h3 class="placements-title">What to do now</h3>
+  <ul class="checklist">
+    <li>{{ icon('check') | safe }}<span>Watch at dusk for bats leaving the building. That is how FWC describes finding the openings they use.</span></li>
+    <li>{{ icon('check') | safe }}<span>Ask a company whether it does bat exclusion, and request a written estimate that names the work and the dates. This directory does not quote removal prices.</span></li>
+    <li>{{ icon('check') | safe }}<span>If the work uses exclusion devices, schedule it for a date when that is legal: through April 15, or from August 15 on. From April 16 through August 14, leave the openings bats use unsealed. FWC says you can still close gaps that let bats into living spaces.</span></li>
+  </ul>
+  <p class="small muted">Rules can change. This is a summary of public FWC and UF/IFAS guidance, not legal advice. Confirm the current rule before work starts.</p>
+</section>
+
+<section class="soft">
+  <div class="wrap block">
+    <div class="section-head">
+      <h2 id="find-a-pro">Find a Florida bat removal pro</h2>
+      <a class="textlink" href="{{ '/fl/' | url }}">All Florida cities{{ icon('arrow') | safe }}</a>
+    </div>
+    <p>These are listings already in this directory, grouped for the metros the Florida data covers. A featured listing is a paid placement, labeled Featured, and is included ahead of standard listings. The other cards are drawn from the cities in that metro with the most listings, preferring businesses that list bat removal. Ties are alphabetical. This is not a rating, and the directory does not publish reviews.</p>
+    {% if listingsData.floridaMetros and listingsData.floridaMetros.length %}
+      {% for metro in listingsData.floridaMetros %}
+      <div class="group">
+        <div class="group-head">
+          <h3>{{ metro.name }}</h3>
+          <p>{% for c in metro.cities %}<a href="{{ ('/fl/' + c.slug + '/') | url }}">{{ c.name }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}</p>
+        </div>
+        <div class="cards">
+          {% for listing in metro.picks %}{{ card(listing) | safe }}{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+    <p class="empty panel">No Florida listings are in the directory yet. <a href="{{ '/#states' | url }}">Browse states</a>, or <a href="{{ '/claim-listing/#add' | url }}">ask to add a company</a>.</p>
+    {% endif %}
+    <p class="small muted sort-note">Ask each business whether bat exclusion is part of the work, and about permits, insurance and a written estimate. <a href="{{ '/about/#sources' | url }}">Where listings come from</a>.</p>
+  </div>
+</section>
+
+<section class="block wrap" id="sources">
+  <div class="sources-block">
+    <div>
+      <p class="kicker">{{ icon('license') | safe }}Sources</p>
+      <h2>Where these dates come from</h2>
+      <p class="small muted">Last checked {{ facts.lastChecked | longDate }}.</p>
+    </div>
+    <div class="prose">
+      <ul class="source-list">
+        {% for source in facts.sources %}
+        <li>{{ icon('check') | safe }}<span><a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.name }}</a></span></li>
+        {% endfor %}
+      </ul>
+      <p>One summary sentence on the FWC buildings page says maternity season is April 15 to August 15. The same page’s rules, the April 2026 FWC news release, rule 68A-9.010, and the April 2026 UF/IFAS Extension article use April 16 through August 14 for maternity season and August 15 through April 15 for exclusion. This page follows those.</p>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="faq">
+  <div class="wrap block split">
+    <div>
+      <p class="kicker">Common questions</p>
+      <h2>Florida exclusion dates</h2>
+      <p class="description">Answers below use only the FWC and UF/IFAS sources linked on this page.</p>
+    </div>
+    <div>
+      {% for item in facts.faqs %}
+      <details class="question"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sell pattern">
+  <div class="wrap flex">
+    <div>
+      <p class="kicker">{{ config.copy.bannerKicker }}</p>
+      <h2>{{ config.copy.bannerTitle }}</h2>
+      <p>{{ config.copy.bannerText }} Featured placement is $99, paid once for 12 months. It does not renew on its own.</p>
+    </div>
+    <div class="actions">
+      <a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Preview featured placement</a>
+      <a href="{{ '/claim-listing/' | url }}" class="btn ghost">Find my listing</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in facts.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | dump | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.a | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+<script src="{{ '/js/deadline.js' | url }}" defer></script>

@@ -237,6 +237,17 @@ body:has(input:focus, textarea:focus, dialog[open]) .quick-nav { display: none; 
 .hero .lede { margin-top: 1.5rem; max-width: 31rem; }
 .hero a { color: inherit; }
 .hero noscript a { font-weight: 700; }
+.hero [data-countdown-days] {
+  display: block;
+  margin: .15rem 0 .35rem;
+  color: var(--highlight);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 8vw, 4.25rem);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+.deadline-banner { margin-top: 1.25rem; }
 .search-box {
   background: var(--paper);
   margin-top: 1.65rem;
@@ -907,6 +918,7 @@ footer { border-top: 1px solid var(--edge); padding-block: 2.75rem calc(6.25rem 
 @media print {
   .masthead, .quick-nav, .pitch, .sell, footer, .mobile-nav, .search-box, .owner, .filter, .promo, .service-filters, .alpha, .card-actions { display: none; }
   .hero, .intro, .sell-page { background: white; color: black; }
+  .hero [data-countdown-days] { color: black; }
   .card { break-inside: avoid; }
 }
 
