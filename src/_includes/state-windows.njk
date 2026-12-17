@@ -1,0 +1,25 @@
+<section class="block wrap" id="state-windows">
+  <h2>Exclusion windows by state</h2>
+  <p class="lede">Legal windows and agency moratoriums are listed first. Where an agency only recommends dates, the line says recommended, not required. Last checked {{ exclusionWindows.lastChecked | longDate }}.</p>
+
+  <h3 class="placements-title">Set in law or by an agency moratorium</h3>
+  <ul class="placements">
+    {% for item in exclusionWindows.legal %}
+    <li><strong><a href="{{ item.path | url }}">{{ item.name }}</a>.</strong> {{ item.summary }}<p>{{ item.kindLabel }} <a href="{{ item.sourceUrl }}" target="_blank" rel="noopener">{{ item.sourceName }}</a></p></li>
+    {% endfor %}
+  </ul>
+
+  <h3 class="placements-title">Recommended, not required</h3>
+  <ul class="placements">
+    {% for item in exclusionWindows.guidance %}
+    <li><strong>{{ item.name }}.</strong> {{ item.window }}<p>Recommended, not required. <a href="{{ item.sourceUrl }}" target="_blank" rel="noopener">{{ item.sourceName }}</a></p></li>
+    {% endfor %}
+  </ul>
+
+  <h3 class="placements-title">No state dates found</h3>
+  <ul class="placements">
+    {% for item in exclusionWindows.noneFound %}
+    <li><strong>{{ item.name }}.</strong> No state dates found.<p><a href="{{ item.sourceUrl }}" target="_blank" rel="noopener">{{ item.sourceName }}</a></p></li>
+    {% endfor %}
+  </ul>
+</section>

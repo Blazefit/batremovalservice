@@ -14,6 +14,7 @@ if (placeholderEmail) {
   process.exit(1);
 }
 const stateNames = require('./src/_data/stateNames.js');
+const exclusionWindows = require('./src/_data/exclusionWindows.js');
 const listings = JSON.parse(fs.readFileSync('listings.json', 'utf8'));
 
 if (!Array.isArray(listings)) {
@@ -70,7 +71,7 @@ function capitalize(str) {
 }
 
 function removeGeneratedPages() {
-  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md', 'bat-eviction-deadline.njk']);
+  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md', 'bat-eviction-deadline.njk', 'eviction-deadline-state.njk']);
 
   fs.readdirSync(pagesDir, { withFileTypes: true }).forEach(entry => {
     if (keep.has(entry.name)) return;
@@ -436,6 +437,7 @@ try {
     '/get-featured/',
     '/claim-listing/',
     '/bat-eviction-deadline/',
+    ...exclusionWindows.pages.map(page => `/bat-eviction-deadline/${page.slug}/`),
     '/privacy/',
     '/terms/',
     ...Object.keys(listingsByState).map(state => `/${state.toLowerCase()}/`),

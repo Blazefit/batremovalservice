@@ -78,7 +78,8 @@ bodyClass: state
 
 <div class="wrap block two-col">
   <section>
-    {% if state == 'FL' %}{{ deadlineBanner() | safe }}{% endif %}
+    {% set deadlineWindow = exclusionWindows.byCode[state] %}
+    {% if deadlineWindow %}{{ deadlineBanner(deadlineWindow) | safe }}{% endif %}
     {% if stateListings.length == 0 %}
     <p class="empty panel">No listings in {{ stateLabel }} yet. <a href="{{ '/get-featured/' | url }}">Ask to add a company</a> or <a href="{{ '/#states' | url }}">browse other states</a>.</p>
     {% else %}

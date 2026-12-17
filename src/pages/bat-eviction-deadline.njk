@@ -19,7 +19,16 @@ ogImageAlt: "Florida's bat eviction deadline is April 15. Exclusion devices are 
     <div class="hero-copy">
       <p class="kicker overline">Florida bat law</p>
       <h1>Florida's bat eviction deadline: April 15</h1>
-      <p class="lede" data-deadline aria-live="polite">
+      <p class="lede" data-deadline data-holds="4/16-8/14"
+        data-open-label="days until {date}."
+        data-open-label-one="day until {date}."
+        data-zero-label="days left. April 15 is today."
+        data-hold-label="days until exclusions resume."
+        data-hold-label-one="day until exclusions resume."
+        data-open-note="{date}, {year} is the last day exclusion devices can be used before maternity season. From April 16 through August 14, exclusions are on hold until August 15."
+        data-zero-note="This is the last day to use exclusion devices before maternity season. They cannot be used again until August 15."
+        data-hold-note="Exclusions are on hold until {resume}. Exclusion devices cannot be used from April 16 through August 14."
+        aria-live="polite">
         <span data-countdown-days>April 15</span>
         <span data-countdown-label>is the last day exclusion devices can be used before maternity season.</span>
         <span data-countdown-note>From April 16 through August 14, exclusions are on hold until August 15.</span>
@@ -107,6 +116,8 @@ ogImageAlt: "Florida's bat eviction deadline is April 15. Exclusion devices are 
     </div>
   </div>
 </section>
+
+{% include "state-windows.njk" %}
 
 <section class="sell pattern">
   <div class="wrap flex">
