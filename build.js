@@ -70,7 +70,7 @@ function capitalize(str) {
 }
 
 function removeGeneratedPages() {
-  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md']);
+  const keep = new Set(['404.md', 'about.md', 'get-featured.md', 'thank-you.md', 'thank-you.njk', 'claim-listing.njk', 'privacy.md', 'terms.md', 'bat-eviction-deadline.njk']);
 
   fs.readdirSync(pagesDir, { withFileTypes: true }).forEach(entry => {
     if (keep.has(entry.name)) return;
@@ -255,6 +255,54 @@ if (potentialDuplicates.length) {
   });
 }
 
+function listingRank(listing) {
+  return (listing.primary ? 0 : 2) + (listing.featured ? 0 : 1);
+}
+
+function pickMetroListings(pool) {
+  const byCity = {};
+  pool.forEach(listing => {
+    if (!byCity[listing.city]) byCity[listing.city] = [];
+    byCity[listing.city].push(listing);
+  });
+  const cityNames = Object.keys(byCity).sort((a, b) => byCity[b].length - byCity[a].length || a.localeCompare(b));
+  const ranked = [...pool].sort((a, b) => listingRank(a) - listingRank(b) || a.name.localeCompare(b.name));
+  const picks = [];
+  const seen = new Set();
+  const take = listing => {
+    if (picks.length >= 3 || seen.has(listing.id)) return;
+    picks.push(listing);
+    seen.add(listing.id);
+  };
+  ranked.filter(listing => listing.featured).forEach(take);
+  cityNames.forEach(city => {
+    const choice = [...byCity[city]].sort((a, b) => listingRank(a) - listingRank(b) || a.name.localeCompare(b.name)).find(listing => !seen.has(listing.id));
+    if (choice) take(choice);
+  });
+  return {
+    cities: cityNames.map(city => ({ name: city, slug: sanitizeForFilename(city) })),
+    picks
+  };
+}
+
+const floridaMetroDefs = [
+  { name: 'Tampa Bay', cities: ['Tampa', 'St. Petersburg', 'Largo', 'Plant City', 'Trinity', 'Tarpon Springs'] },
+  { name: 'Orlando', cities: ['Orlando', 'Winter Park', 'Altamonte Springs', 'Oakland'] },
+  { name: 'Jacksonville', cities: ['Jacksonville', 'Ponte Vedra Beach', 'St. Augustine'] }
+];
+
+function floridaMetros(all) {
+  const florida = all.filter(listing => listing.state === 'FL');
+  const mapped = new Set(floridaMetroDefs.flatMap(metro => metro.cities));
+  const groups = floridaMetroDefs.map(metro => ({
+    name: metro.name,
+    ...pickMetroListings(florida.filter(listing => metro.cities.includes(listing.city)))
+  }));
+  const other = florida.filter(listing => !mapped.has(listing.city));
+  if (other.length) groups.push({ name: 'Other Florida cities', ...pickMetroListings(other) });
+  return groups.filter(metro => metro.picks.length);
+}
+
 const stats = {
   listings: listings.length,
   states: Object.keys(listingsByState).length,
@@ -276,7 +324,8 @@ fs.writeFileSync(
   path.join(srcDir, 'listings-data.json'),
   JSON.stringify({
     listings, listingsByState, listingsByCity, services, config,
-    stats, stateMeta, statesSorted, cityMeta, topState, topCities
+    stats, stateMeta, statesSorted, cityMeta, topState, topCities,
+    floridaMetros: floridaMetros(listings)
   }, null, 2)
 );
 
@@ -386,6 +435,7 @@ try {
     '/about/',
     '/get-featured/',
     '/claim-listing/',
+    '/bat-eviction-deadline/',
     '/privacy/',
     '/terms/',
     ...Object.keys(listingsByState).map(state => `/${state.toLowerCase()}/`),
