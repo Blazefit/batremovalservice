@@ -1,0 +1,150 @@
+---
+layout: base.njk
+pagination:
+  data: exclusionWindows.pages
+  size: 1
+  alias: deadline
+permalink: "/bat-eviction-deadline/{{ deadline.slug }}/index.html"
+eleventyComputed:
+  title: "{{ deadline.title }}"
+  description: "{{ deadline.description }}"
+---
+{% from "icons.njk" import icon %}
+{% from "listing-card.njk" import card with context %}
+{% set stateListings = listingsData.listingsByState[deadline.code] or [] %}
+{% set stateCode = deadline.code | lower %}
+{% set featuredListings = stateListings | selectattr('featured') | sort(false, false, 'name') %}
+{% set otherListings = stateListings | rejectattr('featured') | sort(false, false, 'name') %}
+
+<section class="hero">
+  <picture class="hero-media">
+    <source media="(max-width: 640px)" srcset="{{ '/assets/home-dusk-sm.webp' | url }}">
+    <img src="{{ '/assets/home-dusk.webp' | url }}" width="1920" height="960" alt="" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker overline">{{ deadline.kicker }}</p>
+      <h1>{{ deadline.heading }}</h1>
+      <p class="lede" data-deadline data-holds="{{ deadline.holds }}"
+        data-open-label="{{ deadline.count.openLabel }}"
+        data-open-label-one="{{ deadline.count.openLabelOne }}"
+        data-zero-label="{{ deadline.count.zeroLabel }}"
+        data-hold-label="{{ deadline.count.holdLabel }}"
+        data-hold-label-one="{{ deadline.count.holdLabelOne }}"
+        data-open-note="{{ deadline.count.openNote }}"
+        data-zero-note="{{ deadline.count.zeroNote }}"
+        data-hold-note="{{ deadline.count.holdNote }}"
+        aria-live="polite">
+        <span data-countdown-days>{{ deadline.fallback.days }}</span>
+        <span data-countdown-label>{{ deadline.fallback.label }}</span>
+        <span data-countdown-note>{{ deadline.fallback.note }}</span>
+      </p>
+      <p><a class="textlink" href="{{ '/bat-eviction-deadline/#state-windows' | url }}">All state windows{{ icon('arrow') | safe }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2>What's legal when</h2>
+  <p class="lede">{{ deadline.intro }}</p>
+  <ul class="placements">
+    {% for period in deadline.periods %}
+    <li><strong>{{ period.heading }}</strong><p>{{ period.text }}</p></li>
+    {% endfor %}
+  </ul>
+  {% for paragraph in deadline.after %}
+  <p>{{ paragraph }}</p>
+  {% endfor %}
+  <h3 class="placements-title">What to do now</h3>
+  <ul class="checklist">
+    {% for step in deadline.steps %}
+    <li>{{ icon('check') | safe }}<span>{{ step }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="small muted">{{ deadline.caveat }}</p>
+</section>
+
+<section class="soft">
+  <div class="wrap block">
+    <div class="section-head">
+      <h2 id="find-a-pro">{{ deadline.listingsHeading }}</h2>
+      <a class="textlink" href="{{ ('/' + stateCode + '/') | url }}">{{ deadline.stateLink }}{{ icon('arrow') | safe }}</a>
+    </div>
+    <p>These are listings already in this directory for {{ deadline.name }}. A featured listing is a paid placement, labeled Featured, and is included ahead of standard listings. This is not a rating, and the directory does not publish reviews.</p>
+    {% if stateListings.length %}
+    <div class="cards">
+      {% for listing in featuredListings.concat(otherListings) %}{{ card(listing) | safe }}{% endfor %}
+    </div>
+    {% else %}
+    <p class="empty panel">No {{ deadline.name }} listings are in the directory yet. <a href="{{ '/#states' | url }}">Browse states</a>, or <a href="{{ '/claim-listing/#add' | url }}">ask to add a company</a>.</p>
+    {% endif %}
+    <p class="small muted sort-note">Ask each business whether bat exclusion is part of the work, and about permits, insurance and a written estimate. <a href="{{ '/about/#sources' | url }}">Where listings come from</a>.</p>
+  </div>
+</section>
+
+<section class="block wrap" id="sources">
+  <div class="sources-block">
+    <div>
+      <p class="kicker">{{ icon('license') | safe }}Sources</p>
+      <h2>Where these dates come from</h2>
+      <p class="small muted">Last checked {{ exclusionWindows.lastChecked | longDate }}.</p>
+    </div>
+    <div class="prose">
+      <ul class="source-list">
+        {% for source in deadline.sources %}
+        <li>{{ icon('check') | safe }}<span><a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.name }}</a></span></li>
+        {% endfor %}
+      </ul>
+      {% if deadline.sourceNote %}<p>{{ deadline.sourceNote }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="faq">
+  <div class="wrap block split">
+    <div>
+      <p class="kicker">Common questions</p>
+      <h2>{{ deadline.name }} exclusion dates</h2>
+      <p class="description">Answers below use only the sources linked on this page.</p>
+    </div>
+    <div>
+      {% for item in deadline.faqs %}
+      <details class="question"><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sell pattern">
+  <div class="wrap flex">
+    <div>
+      <p class="kicker">{{ config.copy.bannerKicker }}</p>
+      <h2>{{ config.copy.bannerTitle }}</h2>
+      <p>{{ config.copy.bannerText }} Featured placement is $99, paid once for 12 months. It does not renew on its own.</p>
+    </div>
+    <div class="actions">
+      <a href="{{ '/get-featured/' | url }}" class="btn highlight">{{ icon('briefcase') | safe }}Preview featured placement</a>
+      <a href="{{ '/claim-listing/' | url }}" class="btn ghost">Find my listing</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in deadline.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | dump | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.a | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+<script src="{{ '/js/deadline.js' | url }}" defer></script>
