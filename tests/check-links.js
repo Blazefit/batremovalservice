@@ -2,7 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 const site = path.resolve('_site');
-const prefix = '/batremovalservice';
+const origin = 'https://batremovalservice.com';
+const prefix = '';
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -15,8 +16,9 @@ function walk(dir, files = []) {
 
 function fileFor(urlPath) {
   const clean = urlPath.split('#')[0].split('?')[0];
-  if (!clean.startsWith(prefix)) return null;
-  let rel = clean.slice(prefix.length) || '/';
+  if (prefix && !clean.startsWith(prefix)) return null;
+  let rel = (prefix ? clean.slice(prefix.length) : clean) || '/';
+  if (!rel.startsWith('/')) return null;
   if (rel.endsWith('/')) rel += 'index.html';
   return path.join(site, rel);
 }
@@ -36,7 +38,7 @@ for (const file of walk(site)) {
     const raw = match[1];
     if (!raw || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('javascript:')) continue;
     let urlPath = raw;
-    if (raw.startsWith('https://blazefit.github.io')) urlPath = raw.slice('https://blazefit.github.io'.length);
+    if (raw.startsWith(origin)) urlPath = raw.slice(origin.length) || '/';
     else if (/^[a-z]+:/i.test(raw)) continue;
     else if (raw.startsWith('#')) continue;
     else if (!raw.startsWith('/')) continue;

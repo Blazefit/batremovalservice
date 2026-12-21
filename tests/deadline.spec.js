@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const pageUrl = '/batremovalservice/bat-eviction-deadline/';
+const pageUrl = '/bat-eviction-deadline/';
 
 async function freezeDate(page, iso) {
   await page.addInitScript(value => {
@@ -31,7 +31,7 @@ test('deadline page renders a day count and valid FAQ schema', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("Florida's bat eviction deadline: April 15");
   await expect(page.locator('[data-countdown-days]')).toHaveText('104');
   await expect(page.locator('[data-countdown-label]')).toContainText('days until April 15');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://blazefit.github.io/batremovalservice/bat-eviction-deadline/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://batremovalservice.com/bat-eviction-deadline/');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /bat-eviction-og\.png$/);
 
   const blocks = await faqBlocks(page);
@@ -50,10 +50,10 @@ test('deadline page renders a day count and valid FAQ schema', async ({ page }) 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(overflow).toBe(false);
 
-  await page.goto('/batremovalservice/');
-  await expect(page.locator('a[href="/batremovalservice/bat-eviction-deadline/"]')).toBeVisible();
-  await page.goto('/batremovalservice/fl/');
-  await expect(page.locator('a[href="/batremovalservice/bat-eviction-deadline/"]')).toBeVisible();
+  await page.goto('/');
+  await expect(page.locator('a[href="/bat-eviction-deadline/"]')).toBeVisible();
+  await page.goto('/fl/');
+  await expect(page.locator('a[href="/bat-eviction-deadline/"]')).toBeVisible();
 });
 
 test('maternity season says exclusions are on hold until August 15', async ({ page }) => {
@@ -115,17 +115,17 @@ for (const state of states) {
   test(`${state.slug} deadline page at 390px`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await freezeDate(page, state.cases[0].iso);
-    await page.goto(`/batremovalservice/bat-eviction-deadline/${state.slug}/`);
+    await page.goto(`/bat-eviction-deadline/${state.slug}/`);
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(state.heading);
     await expect(page.locator('[data-countdown-days]')).toHaveText(state.cases[0].days);
     await expect(page.locator('[data-countdown-label]')).toContainText(state.cases[0].label);
     if (state.cases[0].note) await expect(page.locator('[data-countdown-note]')).toContainText(state.cases[0].note);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://blazefit.github.io/batremovalservice/bat-eviction-deadline/${state.slug}/`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://batremovalservice.com/bat-eviction-deadline/${state.slug}/`);
     await expect(page.locator('#sources')).toContainText('December 17, 2026');
     await expect(page.locator('#find-a-pro')).toBeVisible();
     await expect(page.locator('.cards article.card')).toHaveCount(state.cards);
-    await expect(page.locator(`a[href="/batremovalservice/${state.code}/"]`).first()).toBeVisible();
+    await expect(page.locator(`a[href="/${state.code}/"]`).first()).toBeVisible();
 
     const blocks = await faqBlocks(page);
     const faq = blocks.find(block => block['@type'] === 'FAQPage');
@@ -142,8 +142,8 @@ for (const state of states) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     expect(overflow).toBe(false);
 
-    await page.goto(`/batremovalservice/${state.code}/`);
-    await expect(page.locator(`a[href="/batremovalservice/bat-eviction-deadline/${state.slug}/"]`)).toBeVisible();
+    await page.goto(`/${state.code}/`);
+    await expect(page.locator(`a[href="/bat-eviction-deadline/${state.slug}/"]`)).toBeVisible();
   });
 }
 
@@ -151,7 +151,7 @@ test('other countdown dates follow each state window', async ({ page }) => {
   for (const state of states) {
     for (const item of state.cases.slice(1)) {
       await freezeDate(page, item.iso);
-      await page.goto(`/batremovalservice/bat-eviction-deadline/${state.slug}/`);
+      await page.goto(`/bat-eviction-deadline/${state.slug}/`);
       await expect(page.locator('[data-countdown-days]')).toHaveText(item.days);
       await expect(page.locator('[data-countdown-label]')).toContainText(item.label);
       if (item.note) await expect(page.locator('[data-countdown-note]')).toContainText(item.note);
@@ -168,9 +168,9 @@ test('the deadline hub lists confirmed windows and leaves unconfirmed states out
   await expect(hub.getByRole('heading', { name: 'No state dates found' })).toBeVisible();
   await expect(hub).toContainText('December 17, 2026');
   for (const slug of ['illinois', 'maryland', 'north-carolina', 'ohio']) {
-    await expect(hub.locator(`a[href="/batremovalservice/bat-eviction-deadline/${slug}/"]`)).toBeVisible();
+    await expect(hub.locator(`a[href="/bat-eviction-deadline/${slug}/"]`)).toBeVisible();
   }
-  await expect(hub.getByRole('link', { name: 'Florida' })).toHaveAttribute('href', '/batremovalservice/bat-eviction-deadline/');
+  await expect(hub.getByRole('link', { name: 'Florida' })).toHaveAttribute('href', '/bat-eviction-deadline/');
   const text = await hub.innerText();
   expect(text).toContain('Recommended, not required');
   expect(text).toContain('No state dates found');
@@ -179,11 +179,11 @@ test('the deadline hub lists confirmed windows and leaves unconfirmed states out
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(overflow).toBe(false);
 
-  const sitemap = await page.request.get('/batremovalservice/sitemap.xml');
+  const sitemap = await page.request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
   for (const slug of ['illinois', 'maryland', 'north-carolina', 'ohio']) {
-    expect(xml).toContain(`https://blazefit.github.io/batremovalservice/bat-eviction-deadline/${slug}/`);
+    expect(xml).toContain(`https://batremovalservice.com/bat-eviction-deadline/${slug}/`);
   }
-  expect(xml).toContain('https://blazefit.github.io/batremovalservice/bat-eviction-deadline/');
+  expect(xml).toContain('https://batremovalservice.com/bat-eviction-deadline/');
 });

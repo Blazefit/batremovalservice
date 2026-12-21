@@ -2,9 +2,7 @@
 
 Directory site for bat removal and bat exclusion companies. Built from the [Blazefit/directory-template](https://github.com/Blazefit/directory-template) (Eleventy + `site.config.json` + `listings.json`).
 
-**Live (GitHub Pages):** https://blazefit.github.io/batremovalservice/
-
-**Future custom domain:** https://batremovalservice.com (not live yet; do not add a `CNAME` file until the domain is owned)
+**Live:** https://batremovalservice.com/
 
 ## Quick Start
 
@@ -24,15 +22,15 @@ Edit `site.config.json`:
 | --- | --- |
 | `siteName` / `serviceName` / `servicePlural` | Brand and copy |
 | `niche` / `serviceTypes` | Niche label and common services shown on the home/about pages |
-| `domain` + `basePath` | Canonical URL, sitemap, robots and form redirect URLs. Live site is `https://blazefit.github.io/batremovalservice/` |
+| `domain` + `basePath` | Canonical URL, sitemap, robots and form redirect URLs. Live site is `https://batremovalservice.com/` |
 | `contactEmail` | Address shown for corrections and the footer. Currently `directorylistingsdesk@outlook.com` until the bat domain is ready. The build refuses an empty address or one that contains `PLACEHOLDER`. |
 | `forms` | Web3Forms endpoint, public access key, from-name and email subjects |
 | `colors` | CSS variables injected in the base layout |
 | `isDemo` | When `true`, shows the demo banner (keep `false` for this site) |
 
-### Switching from GitHub Pages path to custom domain
+### Custom domain
 
-When `batremovalservice.com` is ready, change **only** `site.config.json` (then rebuild/redeploy):
+The site is served at the root of `https://batremovalservice.com`. Keep these values in `site.config.json`:
 
 ```json
 {
@@ -41,16 +39,7 @@ When `batremovalservice.com` is ready, change **only** `site.config.json` (then 
 }
 ```
 
-Optionally add a `CNAME` file with `batremovalservice.com` for GitHub Pages custom-domain DNS. **Do not add CNAME until the domain is owned.**
-
-Current GitHub Pages settings:
-
-```json
-{
-  "domain": "https://blazefit.github.io",
-  "basePath": "/batremovalservice"
-}
-```
+The root `CNAME` file contains `batremovalservice.com`. The build copies it into `_site/` so GitHub Pages keeps the custom domain on deploy.
 
 ## Listings
 
@@ -84,7 +73,7 @@ Example shape:
 
 ## Forms
 
-Claim listing, Get Featured and new-listing forms use [Web3Forms](https://web3forms.com/). Settings live in `site.config.json` → `forms`. Each form includes a `botcheck` honeypot and redirects to `https://blazefit.github.io/batremovalservice/thank-you/?type=featured|claim|listing`.
+Claim listing, Get Featured and new-listing forms use [Web3Forms](https://web3forms.com/). Settings live in `site.config.json` → `forms`. Each form includes a `botcheck` honeypot and redirects to `https://batremovalservice.com/thank-you/?type=featured|claim|listing`.
 
 ## Deploy
 

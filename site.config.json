@@ -7,19 +7,19 @@
   "serviceName": "bat removal company",
   "servicePlural": "bat removal companies",
   "niche": "bat removal and bat exclusion",
-  "domain": "https://blazefit.github.io",
-  "basePath": "/batremovalservice",
+  "domain": "https://batremovalservice.com",
+  "basePath": "",
   "description": "Find local bat removal and bat exclusion companies. Browse listings for bat removal, exclusion, guano cleanup, attic restoration and wildlife removal.",
   "contactEmail": "directorylistingsdesk@outlook.com",
   "forms": {
     "provider": "web3forms",
     "endpoint": "https://api.web3forms.com/submit",
     "accessKey": "719c7f75-b1b1-4771-a58f-59326b61bd06",
-    "fromName": "blazefit.github.io/batremovalservice",
+    "fromName": "batremovalservice.com",
     "subjects": {
-      "featured": "blazefit.github.io/batremovalservice: new featured request",
-      "claim": "blazefit.github.io/batremovalservice: listing claim",
-      "listing": "blazefit.github.io/batremovalservice: new listing request"
+      "featured": "batremovalservice.com: new featured request",
+      "claim": "batremovalservice.com: listing claim",
+      "listing": "batremovalservice.com: new listing request"
     }
   },
   "serviceTypes": [
