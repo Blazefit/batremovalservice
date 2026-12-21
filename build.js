@@ -466,6 +466,13 @@ Sitemap: ${config.domain}${config.basePath || ''}/sitemap.xml`;
 
   fs.writeFileSync(path.join(siteDir, 'robots.txt'), robots);
 
+  const cnameSrc = path.join(__dirname, 'CNAME');
+  if (!fs.existsSync(cnameSrc)) {
+    console.error('Refusing to build: CNAME is missing. GitHub Pages needs it to keep the custom domain.');
+    process.exit(1);
+  }
+  fs.copyFileSync(cnameSrc, path.join(siteDir, 'CNAME'));
+
   const prohibited = [
     /\bseawalls?\b/i,
     /\bmarine\b/i,

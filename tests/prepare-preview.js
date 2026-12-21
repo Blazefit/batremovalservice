@@ -9,5 +9,4 @@ if (!fs.existsSync(path.join(site, 'index.html'))) {
 
 const root = '/tmp/bat-preview';
 fs.rmSync(root, { recursive: true, force: true });
-fs.mkdirSync(root);
-fs.symlinkSync(site, path.join(root, 'batremovalservice'));
+fs.symlinkSync(site, root);

@@ -36,6 +36,11 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Verify CNAME in build output
+        run: |
+          test -f _site/CNAME
+          grep -qx 'batremovalservice.com' _site/CNAME
+
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 

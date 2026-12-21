@@ -7,7 +7,7 @@ module.exports = defineConfig({
   use: { baseURL: 'http://127.0.0.1:4173' },
   webServer: {
     command: 'python3 -m http.server 4173 --directory /tmp/bat-preview --bind 127.0.0.1',
-    url: 'http://127.0.0.1:4173/batremovalservice/bat-eviction-deadline/',
+    url: 'http://127.0.0.1:4173/bat-eviction-deadline/',
     reuseExistingServer: !process.env.CI,
     timeout: 20000
   }
