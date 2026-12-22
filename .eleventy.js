@@ -16,6 +16,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy('CNAME');
   eleventyConfig.addPassthroughCopy('llms.txt');
   eleventyConfig.addPassthroughCopy('7f789e348c5d50824ef0b17d3475c6b0.txt');
+  eleventyConfig.addPassthroughCopy('google8e3baaa855126a5f.html');
+  eleventyConfig.addPassthroughCopy('BingSiteAuth.xml');
 
   eleventyConfig.addGlobalData('config', config);
   eleventyConfig.addGlobalData('basePath', config.basePath || '');
