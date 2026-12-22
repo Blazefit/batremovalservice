@@ -14,6 +14,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy('src/favicon.svg');
   eleventyConfig.addPassthroughCopy('src/search-index.json');
   eleventyConfig.addPassthroughCopy('CNAME');
+  eleventyConfig.addPassthroughCopy('llms.txt');
+  eleventyConfig.addPassthroughCopy('7f789e348c5d50824ef0b17d3475c6b0.txt');
 
   eleventyConfig.addGlobalData('config', config);
   eleventyConfig.addGlobalData('basePath', config.basePath || '');

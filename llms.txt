@@ -1,0 +1,42 @@
+# Bat Removal Service
+
+> Bat Removal Service is a directory of local bat removal and wildlife exclusion companies in the United States, organized by state and city. It also publishes state bat eviction and exclusion deadline pages with the official wildlife agency rules and sources. Listings are free; businesses can claim or correct their listing.
+
+## Main pages
+
+- [Bat Removal Service home](https://batremovalservice.com/): search bat removal companies by city or state
+- [About](https://batremovalservice.com/about/): what the directory is and how listings are sourced
+- [Bat eviction deadlines](https://batremovalservice.com/bat-eviction-deadline/): Florida bat exclusion deadline (April 15) and state exclusion windows, with sources
+- [Illinois bat eviction deadline](https://batremovalservice.com/bat-eviction-deadline/illinois/): Illinois exclusion rules and dates
+- [Maryland bat eviction deadline](https://batremovalservice.com/bat-eviction-deadline/maryland/): Maryland exclusion rules and dates
+- [North Carolina bat eviction deadline](https://batremovalservice.com/bat-eviction-deadline/north-carolina/): North Carolina exclusion rules and dates
+- [Ohio bat eviction deadline](https://batremovalservice.com/bat-eviction-deadline/ohio/): Ohio exclusion rules and dates
+- [Claim a listing](https://batremovalservice.com/claim-listing/): for businesses that want to claim or correct their listing
+- [Get featured](https://batremovalservice.com/get-featured/): optional featured listing, $99 once for 12 months, no auto-renew
+
+## States
+
+- [North Carolina bat removal companies](https://batremovalservice.com/nc/): cities in North Carolina with listed companies
+- [Pennsylvania bat removal companies](https://batremovalservice.com/pa/): cities in Pennsylvania with listed companies
+- [Maryland bat removal companies](https://batremovalservice.com/md/): cities in Maryland with listed companies
+- [Washington DC bat removal companies](https://batremovalservice.com/dc/): cities in Washington DC with listed companies
+- [Missouri bat removal companies](https://batremovalservice.com/mo/): cities in Missouri with listed companies
+- [South Carolina bat removal companies](https://batremovalservice.com/sc/): cities in South Carolina with listed companies
+- [Georgia bat removal companies](https://batremovalservice.com/ga/): cities in Georgia with listed companies
+- [Illinois bat removal companies](https://batremovalservice.com/il/): cities in Illinois with listed companies
+- [Kentucky bat removal companies](https://batremovalservice.com/ky/): cities in Kentucky with listed companies
+- [Ohio bat removal companies](https://batremovalservice.com/oh/): cities in Ohio with listed companies
+- [Florida bat removal companies](https://batremovalservice.com/fl/): cities in Florida with listed companies
+- [Alabama bat removal companies](https://batremovalservice.com/al/): cities in Alabama with listed companies
+- [Indiana bat removal companies](https://batremovalservice.com/in/): cities in Indiana with listed companies
+- [Tennessee bat removal companies](https://batremovalservice.com/tn/): cities in Tennessee with listed companies
+- [Oklahoma bat removal companies](https://batremovalservice.com/ok/): cities in Oklahoma with listed companies
+- [Texas bat removal companies](https://batremovalservice.com/tx/): cities in Texas with listed companies
+- [Arkansas bat removal companies](https://batremovalservice.com/ar/): cities in Arkansas with listed companies
+- [Virginia bat removal companies](https://batremovalservice.com/va/): cities in Virginia with listed companies
+- [Kansas bat removal companies](https://batremovalservice.com/ks/): cities in Kansas with listed companies
+- [Louisiana bat removal companies](https://batremovalservice.com/la/): cities in Louisiana with listed companies
+
+## All pages
+
+- [Sitemap](https://batremovalservice.com/sitemap.xml): every state, city and listing page (139 city pages, 252 listing pages)
