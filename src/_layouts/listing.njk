@@ -114,6 +114,8 @@ bodyClass: listing
   </div>
 </div>
 
+{% set listingAbsUrl = page.url | absoluteUrl %}
+{% set badgeHtml %}<a href="{{ listingAbsUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 12px;border:1px solid #aec4c9;border-radius:8px;background:#ffffff;color:#092f42;font:600 14px/1.3 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(9,47,66,.08)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="flex:none"><path fill="#006e67" d="M12 2.5 19.5 5.6v5.9c0 4.8-3.3 9.1-7.5 10.6C7.8 20.6 4.5 16.3 4.5 11.5V5.6L12 2.5z"/><path fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="m8.4 12.1 2.4 2.4 4.8-4.9"/></svg><span>Listed on Bat Removal Service</span></a>{% endset %}
 {% set ownerCard %}
 <div class="panel owner">
   {% if not listing.claimed %}
@@ -131,6 +133,12 @@ bodyClass: listing
     <a href="{{ featureUrl }}" class="btn gold-outline">Preview my featured listing</a>
   </div>
   {% endif %}
+  <details class="badge-embed">
+    <summary>Add a listing badge to your site</summary>
+    <div class="badge-preview">{{ badgeHtml | safe }}</div>
+    <textarea class="badge-code" readonly rows="4" aria-label="Badge HTML embed code">{{ badgeHtml | e }}</textarea>
+    <button type="button" class="btn outline badge-copy" data-copy-badge>Copy HTML</button>
+  </details>
 </div>
 {% endset %}
 

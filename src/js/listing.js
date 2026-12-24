@@ -36,3 +36,51 @@
     if (location.hash === '#claim') window.showClaimForm();
   });
 })();
+
+/* Copy the listing badge HTML embed from each owner-card instance. */
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('[data-copy-badge]');
+    if (!buttons.length) return;
+
+    function fallbackCopy(textarea) {
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      try {
+        return document.execCommand('copy');
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function markCopied(button) {
+      button.textContent = 'Copied';
+      window.setTimeout(function() {
+        button.textContent = 'Copy HTML';
+      }, 2000);
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', function() {
+        const code = button.parentElement && button.parentElement.querySelector('.badge-code');
+        if (!code) return;
+        const text = code.value;
+
+        function done(ok) {
+          if (ok) markCopied(button);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function() {
+            done(true);
+          }).catch(function() {
+            done(fallbackCopy(code));
+          });
+          return;
+        }
+        done(fallbackCopy(code));
+      });
+    }
+  });
+})();
