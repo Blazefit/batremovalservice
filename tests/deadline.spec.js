@@ -108,6 +108,42 @@ const states = [
       { iso: '2026-09-10T12:00:00', days: '34', label: /days until October 14/ },
       { iso: '2027-04-01T12:00:00', days: '44', label: /days until May 15/ }
     ]
+  },
+  {
+    slug: 'pennsylvania',
+    code: 'pa',
+    heading: "Pennsylvania's maternity season guidance: May 14",
+    cards: 16,
+    cases: [
+      { iso: '2026-12-17T12:00:00', days: '148', label: /days until May 14/, note: /May 15 through August 1/ },
+      { iso: '2026-06-01T12:00:00', days: '62', label: /maternity season guidance ends/, note: /August 2/ },
+      { iso: '2027-05-13T12:00:00', days: '1', label: /day until May 14/ },
+      { iso: '2027-05-14T12:00:00', days: '0', label: /May 14 is today/ }
+    ]
+  },
+  {
+    slug: 'georgia',
+    code: 'ga',
+    heading: "Georgia's bat exclusion guidance: March 31",
+    cards: 9,
+    cases: [
+      { iso: '2026-12-17T12:00:00', days: '104', label: /days until March 31/, note: /April 1 through July 31/ },
+      { iso: '2026-06-01T12:00:00', days: '61', label: /avoid-exclusion period ends/, note: /August 1/ },
+      { iso: '2027-03-30T12:00:00', days: '1', label: /day until March 31/ },
+      { iso: '2027-03-31T12:00:00', days: '0', label: /March 31 is today/ }
+    ]
+  },
+  {
+    slug: 'indiana',
+    code: 'in',
+    heading: "Indiana's bat eviction guidance: May 31",
+    cards: 9,
+    cases: [
+      { iso: '2026-12-17T12:00:00', days: '165', label: /days until May 31/, note: /June 1 through August 15/ },
+      { iso: '2026-07-01T12:00:00', days: '46', label: /removal is advised again/, note: /August 16/ },
+      { iso: '2027-05-30T12:00:00', days: '1', label: /day until May 31/ },
+      { iso: '2027-05-31T12:00:00', days: '0', label: /May 31 is today/ }
+    ]
   }
 ];
 
@@ -122,12 +158,27 @@ for (const state of states) {
     await expect(page.locator('[data-countdown-label]')).toContainText(state.cases[0].label);
     if (state.cases[0].note) await expect(page.locator('[data-countdown-note]')).toContainText(state.cases[0].note);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://batremovalservice.com/bat-eviction-deadline/${state.slug}/`);
-    await expect(page.locator('#sources')).toContainText('December 17, 2026');
+    await expect(page.locator('#sources')).toContainText('December 25, 2026');
     await expect(page.locator('#find-a-pro')).toBeVisible();
     await expect(page.locator('.cards article.card')).toHaveCount(state.cards);
     await expect(page.locator(`a[href="/${state.code}/"]`).first()).toBeVisible();
 
     const blocks = await faqBlocks(page);
+    const expectedStateName = {
+      illinois: 'Illinois',
+      maryland: 'Maryland',
+      'north-carolina': 'North Carolina',
+      ohio: 'Ohio',
+      pennsylvania: 'Pennsylvania',
+      georgia: 'Georgia',
+      indiana: 'Indiana'
+    }[state.slug];
+    const crumbs = blocks.find(block => block['@type'] === 'BreadcrumbList');
+    expect(crumbs).toBeTruthy();
+    expect(crumbs.itemListElement.map(item => item.name)).toEqual(['Home', 'Bat Eviction Deadlines', expectedStateName]);
+    expect(crumbs.itemListElement[1].item).toContain('/bat-eviction-deadline/');
+    expect(crumbs.itemListElement[2].item).toContain(`/bat-eviction-deadline/${state.slug}/`);
+
     const faq = blocks.find(block => block['@type'] === 'FAQPage');
     expect(faq).toBeTruthy();
     expect(faq['@context']).toBe('https://schema.org');
@@ -166,11 +217,19 @@ test('the deadline hub lists confirmed windows and leaves unconfirmed states out
   await expect(hub.getByRole('heading', { name: 'Set in law or by an agency moratorium' })).toBeVisible();
   await expect(hub.getByRole('heading', { name: 'Recommended, not required' })).toBeVisible();
   await expect(hub.getByRole('heading', { name: 'No state dates found' })).toBeVisible();
-  await expect(hub).toContainText('December 17, 2026');
+  await expect(hub).toContainText('December 25, 2026');
   for (const slug of ['illinois', 'maryland', 'north-carolina', 'ohio']) {
     await expect(hub.locator(`a[href="/bat-eviction-deadline/${slug}/"]`)).toBeVisible();
   }
+  for (const slug of ['pennsylvania', 'georgia', 'indiana']) {
+    await expect(hub.locator(`a[href="/bat-eviction-deadline/${slug}/"]`).first()).toBeVisible();
+    await expect(hub.getByRole('link', { name: `See ${slug === 'pennsylvania' ? 'Pennsylvania' : slug === 'georgia' ? 'Georgia' : 'Indiana'} dates` })).toBeVisible();
+  }
   await expect(hub.getByRole('link', { name: 'Florida' })).toHaveAttribute('href', '/bat-eviction-deadline/');
+  const legalSection = hub.locator('h3', { hasText: 'Set in law or by an agency moratorium' }).locator('xpath=following-sibling::ul[1]');
+  await expect(legalSection.getByRole('link', { name: 'Pennsylvania' })).toHaveCount(0);
+  await expect(legalSection.getByRole('link', { name: 'Georgia' })).toHaveCount(0);
+  await expect(legalSection.getByRole('link', { name: 'Indiana' })).toHaveCount(0);
   const text = await hub.innerText();
   expect(text).toContain('Recommended, not required');
   expect(text).toContain('No state dates found');
@@ -182,8 +241,9 @@ test('the deadline hub lists confirmed windows and leaves unconfirmed states out
   const sitemap = await page.request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
-  for (const slug of ['illinois', 'maryland', 'north-carolina', 'ohio']) {
+  for (const slug of ['illinois', 'maryland', 'north-carolina', 'ohio', 'pennsylvania', 'georgia', 'indiana']) {
     expect(xml).toContain(`https://batremovalservice.com/bat-eviction-deadline/${slug}/`);
   }
   expect(xml).toContain('https://batremovalservice.com/bat-eviction-deadline/');
+  expect((xml.match(/<url>/g) || []).length).toBe(425);
 });

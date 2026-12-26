@@ -12,7 +12,7 @@
   <h3 class="placements-title">Recommended, not required</h3>
   <ul class="placements">
     {% for item in exclusionWindows.guidance %}
-    <li><strong>{{ item.name }}.</strong> {{ item.window }}<p>Recommended, not required. <a href="{{ item.sourceUrl }}" target="_blank" rel="noopener">{{ item.sourceName }}</a></p></li>
+    <li><strong>{% if item.path %}<a href="{{ item.path | url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}.</strong> {{ item.window }}<p>Recommended, not required. <a href="{{ item.sourceUrl }}" target="_blank" rel="noopener">{{ item.sourceName }}</a>{% if item.path %} · <a href="{{ item.path | url }}">See {{ item.name }} dates</a>{% endif %}</p></li>
     {% endfor %}
   </ul>
 

@@ -8,7 +8,7 @@ A free directory of bat removal and bat exclusion companies at https://batremova
 
 ## Main flows
 - **Find a company:** search by city, state, ZIP, company or service, or browse state, city, listing. Then call or visit the company directly.
-- **Check a deadline:** `/bat-eviction-deadline/` covers Florida and lists other state windows. Illinois, Maryland, North Carolina and Ohio have their own pages.
+- **Check a deadline:** `/bat-eviction-deadline/` covers Florida and lists other state windows. Illinois, Maryland, North Carolina, Ohio, Pennsylvania, Georgia and Indiana have their own pages.
 - **Claim or add a listing:** `/claim-listing/` or the claim dialog on a listing. Free, by Web3Forms.
 - **Get featured:** `/get-featured/`. $99 once for 12 months by Stripe link, no auto-renew.
 - **Link back:** companies copy a badge embed from their listing page.
