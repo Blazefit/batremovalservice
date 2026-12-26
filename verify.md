@@ -13,7 +13,7 @@ Mocks, sample listings and canned responses do not count. `tests/deadline.spec.j
 ## Live site, real browser (read-only check)
 5. Open https://batremovalservice.com/. Search `Raleigh, NC`, then `27526`, then `Florida`. Results match the place, and the URL becomes `/?q=...`.
 6. Go from https://batremovalservice.com/nc/ to a city, then a listing. Compare name, phone, website, source and last checked date with that entry in `listings.json`. Check the `tel:` and website links without placing a call.
-7. Open https://batremovalservice.com/bat-eviction-deadline/ and its `illinois/`, `maryland/`, `north-carolina/` and `ohio/` pages. Work out the day count from today's date by hand and compare. Open each cited source and confirm the dates still match.
+7. Open https://batremovalservice.com/bat-eviction-deadline/ and its `illinois/`, `maryland/`, `north-carolina/`, `ohio/`, `pennsylvania/`, `georgia/` and `indiana/` pages. Work out the day count from today's date by hand and compare. Open each cited source and confirm the dates still match.
 8. On https://batremovalservice.com/listing/southern-wildlife-and-bat-control-fuquay-varina/ open "Add a listing badge to your site" and press Copy HTML. The pasted code links back to that listing.
 9. On that listing open "Claim your free listing", then close it with Escape. On `/claim-listing/` search a real company name. On `/get-featured/` load a listing into the preview. Do not submit.
 10. Open `/llms.txt`, `/robots.txt` and `/sitemap.xml`. The sitemap has 252 `/listing/` URLs.
