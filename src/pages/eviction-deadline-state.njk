@@ -6,8 +6,9 @@ pagination:
   alias: deadline
 permalink: "/bat-eviction-deadline/{{ deadline.slug }}/index.html"
 eleventyComputed:
-  title: "{{ deadline.title }}"
-  description: "{{ deadline.description }}"
+  # | safe: avoid escaping here; base.njk escapes title/description once in <head>.
+  title: "{{ deadline.title | safe }}"
+  description: "{{ deadline.description | safe }}"
 ---
 {% from "icons.njk" import icon %}
 {% from "listing-card.njk" import card with context %}
