@@ -42,17 +42,41 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "{{ config.siteName }}",
-    "url": "{{ config.domain }}{{ config.basePath }}",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "{{ config.domain }}{{ config.basePath }}/?q={search_term_string}"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{ config.domain }}{{ config.basePath }}/#organization",
+        "name": "{{ config.siteName }}",
+        "url": "{{ config.domain }}{{ config.basePath }}/",
+        "description": "A free directory of bat removal and bat exclusion companies compiled from public sources that does not publish reviews or ratings.",
+        "logo": "{{ '/assets/mark.svg' | absoluteUrl }}",
+        "knowsAbout": [
+          {%- for topic in config.serviceTypes %}
+          {{ topic | dump | safe }}{% if not loop.last %},{% endif %}
+          {%- endfor %}
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "{{ config.contactEmail }}",
+          "contactType": "customer support"
+        }
       },
-      "query-input": "required name=search_term_string"
-    }
+      {
+        "@type": "WebSite",
+        "@id": "{{ config.domain }}{{ config.basePath }}/#website",
+        "name": "{{ config.siteName }}",
+        "url": "{{ config.domain }}{{ config.basePath }}/",
+        "publisher": { "@id": "{{ config.domain }}{{ config.basePath }}/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "{{ config.domain }}{{ config.basePath }}/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
   }
   </script>
   <script src="{{ '/js/site.js' | url }}" defer></script>
