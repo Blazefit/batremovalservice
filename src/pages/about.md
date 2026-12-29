@@ -5,6 +5,17 @@ description: Learn more about Bat Removal Service, a directory of bat removal an
 permalink: /about/index.html
 bodyClass: about
 templateEngineOverride: njk
+schema:
+  "@context": "https://schema.org"
+  "@type": "AboutPage"
+  "url": "https://batremovalservice.com/about/"
+  "name": "About Us"
+  "about":
+    "@id": "https://batremovalservice.com/#organization"
+  "mainEntity":
+    "@id": "https://batremovalservice.com/#organization"
+  "isPartOf":
+    "@id": "https://batremovalservice.com/#website"
 ---
 {% from "icons.njk" import icon %}
 {% from "panels.njk" import sources, pitch with context %}
