@@ -130,7 +130,7 @@ bodyClass: listing
   <div class="owner-upsell">
     <h3>{{ config.copy.profileUpsellTitle or 'Want more visibility?' }}</h3>
     <p>{{ (config.copy.profileUpsellText or 'Feature your business for $99 per year.') | fill({ city: listing.city, state: listing.stateName, st: listing.state }) }}</p>
-    <a href="{{ featureUrl }}" class="btn gold-outline">Preview my featured listing</a>
+    <a href="{{ featureUrl }}" class="btn gold-outline" rel="nofollow">Preview my featured listing</a>
   </div>
   {% endif %}
   <details class="badge-embed">
