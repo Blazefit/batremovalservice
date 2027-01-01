@@ -91,7 +91,7 @@ bodyClass: home
 <section class="block wrap discovery home-services" id="services">
   <div class="section-head"><h2>What do you need help with?</h2>{% if topState %}<a href="{{ ('/' + topState.slug + '/') | url }}" class="textlink">Browse {{ topState.name }} cities</a>{% endif %}</div>
   <p>Find companies that list the services you need.</p>
-  <nav class="services" aria-label="Browse wildlife services">{% for s in artServices %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" class="service"><span class="illustration art-{{ s.art }}" aria-hidden="true"></span><span>{{ s.name }}</span>{% if s.blurb %}<small>{{ s.blurb }}</small>{% endif %}</a>{% endfor %}</nav>
+  <nav class="services" aria-label="Browse wildlife services">{% for s in artServices %}<a href="{{ '/' | url }}?q={{ s.name | urlencode }}" class="service" rel="nofollow"><span class="illustration art-{{ s.art }}" aria-hidden="true"></span><span>{{ s.name }}</span>{% if s.blurb %}<small>{{ s.blurb }}</small>{% endif %}</a>{% endfor %}</nav>
   <p class="small muted">Services reflect the published sources for each listing. <a href="#states">Choose a state</a>.</p>
 </section>
 {% endif %}

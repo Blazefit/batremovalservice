@@ -6,7 +6,7 @@
     "build": "node build.js",
     "serve": "npx @11ty/eleventy --serve",
     "clean": "rm -rf _site",
-    "test": "node tests/check-links.js && node tests/prepare-preview.js && playwright test"
+    "test": "node tests/check-links.js && node tests/check-robots.js && node tests/prepare-preview.js && playwright test"
   },
   "keywords": [
     "directory",
